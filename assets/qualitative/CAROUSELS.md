@@ -22,3 +22,7 @@ Inputs: `videos_jkp/`, matched by filename. Actions were verified against `metad
 For the three selected clips, input panels are 480×832 and generated panels 256×416 at 30 fps. Inputs are scaled proportionally to 240×416 and padded by 8 pixels on each side, then horizontally stacked with the generated video. Extra tail frames in the generated stream are trimmed to the input duration. H.264, CRF 18, yuv420p, fast-start metadata, no audio. Posters are extracted at one second. Source identifiers and the preparation recipe are also included in the manifest entries.
 
 The application triptychs and approved hidden-bird comparison are copied from the original manually annotated comparison files, using lossless stream copy with fast-start metadata.
+
+## Targeted presentation crop
+
+Only the kicking application example (`jkp_rgb_20260823_183101_3e7e802e`) uses tighter per-panel crops: source/keypoints `(176, 56, 384, 280)` and generated `(136, 36, 384, 280)`, relative to each original 640×352 panel. The resulting 1152×280 triptych retains the original timing. The uncropped source remains available. Every viewer includes a fullscreen icon beside its pause button.

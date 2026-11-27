@@ -12,8 +12,8 @@
   <meta property="og:image" content="https://bpiyush.github.io/johansson/assets/01_01_PLD_gen.jpg">
   <link rel="canonical" href="https://bpiyush.github.io/johansson/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=7485bcf65a69">
-  <script src="script.js?v=218fba074285" defer></script>
+  <link rel="stylesheet" href="style.css?v=148f87924028">
+  <script src="script.js?v=b1f149c49ac0" defer></script>
   <title>Recognition-by-Imagination: A Generative Approach to Form-from-Motion</title>
 </head>
 <body>
@@ -152,11 +152,12 @@
     <section id="qualitative-keypoints" class="prose" aria-labelledby="qualitative-keypoints-heading">
       <h2 id="qualitative-keypoints-heading">Qualitative Results: Johansson’s Keypoints</h2>
       <p class="motion-instructions">Watch the input keypoints and generated video side by side. Browse NTU525 examples, followed by novel actions, multiple people, and robustness tests.</p>
-      <div class="comparison-browser" id="comparison-browser" data-manifest="assets/qualitative/carousel.json" role="region" aria-roledescription="carousel" aria-label="Johansson keypoint results">
+      <div class="comparison-browser" id="comparison-browser" data-manifest="assets/qualitative/carousel.json?v=5acc976b4df4" role="region" aria-roledescription="carousel" aria-label="Johansson keypoint results">
         <div class="comparison-stage" id="comparison-stage" style="--comparison-ratio: 0.6153846154">
           <canvas id="comparison-canvas" width="256" height="416" role="img" aria-label="Input keypoints on the left and generated video on the right" class="comparison-canvas"></canvas>
           <div class="comparison-labels" aria-hidden="true"><span>Input JKP</span><span>Generated</span></div>
           <button type="button" id="comparison-play" class="comparison-play" aria-label="Pause comparison" title="Pause comparison"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path class="comparison-play-icon" d="M8 5v14l11-7z"/><path class="comparison-pause-icon" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
+          <button type="button" id="comparison-fullscreen" class="comparison-fullscreen" aria-label="Fullscreen comparison" title="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
         </div>
         <video id="comparison-source" muted loop playsinline preload="metadata" hidden class="comparison-source"></video>
         <div class="comparison-navigation">
@@ -172,11 +173,12 @@
     <section id="psychophysics" class="prose" aria-labelledby="psychophysics-heading">
       <h2 id="psychophysics-heading">Generalization to Other Psychophysical Stimuli</h2>
       <p class="motion-instructions">Can a model trained on moving human keypoints find form in other kinds of motion? In the hidden-bird illusion and SpookyBench, movement separates a foreground shape from visual clutter. These examples show RBI recovering that structure, although its generated appearance can still reflect a bias toward people.</p>
-      <div class="comparison-browser" id="psychophysics-comparison-browser" data-manifest="assets/qualitative/psychophysics-carousel.json" role="region" aria-roledescription="carousel" aria-label="Psychophysical stimulus results">
+      <div class="comparison-browser" id="psychophysics-comparison-browser" data-manifest="assets/qualitative/psychophysics-carousel.json?v=c9f68bd221e8" role="region" aria-roledescription="carousel" aria-label="Psychophysical stimulus results">
         <div class="comparison-stage" id="psychophysics-comparison-stage" style="--comparison-ratio: 0.6153846154">
           <canvas id="psychophysics-comparison-canvas" width="256" height="416" role="img" aria-label="Input keypoints on the left and generated video on the right" class="comparison-canvas"></canvas>
           <div class="comparison-labels" aria-hidden="true"><span>Input JKP</span><span>Generated</span></div>
           <button type="button" id="psychophysics-comparison-play" class="comparison-play" aria-label="Pause comparison" title="Pause comparison"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path class="comparison-play-icon" d="M8 5v14l11-7z"/><path class="comparison-pause-icon" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
+          <button type="button" id="psychophysics-comparison-fullscreen" class="comparison-fullscreen" aria-label="Fullscreen comparison" title="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
         </div>
         <video id="psychophysics-comparison-source" muted loop playsinline preload="metadata" hidden class="comparison-source"></video>
         <div class="comparison-navigation">
@@ -192,11 +194,12 @@
     <section id="novel-stimuli" class="prose" aria-labelledby="novel-stimuli-heading">
       <h2 id="novel-stimuli-heading">Generalization to Completely Novel Stimuli</h2>
       <p class="motion-instructions">The same approach also works beyond sparse, white point lights. Event-camera recordings and gesture skeletons have very different appearances, yet their motion can guide the generation of a recognizable person and action. Explore the selected examples below.</p>
-      <div class="comparison-browser" id="novel-comparison-browser" data-manifest="assets/qualitative/novel-stimuli-carousel.json" role="region" aria-roledescription="carousel" aria-label="Event-camera and gesture results">
+      <div class="comparison-browser" id="novel-comparison-browser" data-manifest="assets/qualitative/novel-stimuli-carousel.json?v=ac58868e268a" role="region" aria-roledescription="carousel" aria-label="Event-camera and gesture results">
         <div class="comparison-stage" id="novel-comparison-stage" style="--comparison-ratio: 0.6153846154">
           <canvas id="novel-comparison-canvas" width="256" height="416" role="img" aria-label="Input keypoints on the left and generated video on the right" class="comparison-canvas"></canvas>
           <div class="comparison-labels" aria-hidden="true"><span>Input JKP</span><span>Generated</span></div>
           <button type="button" id="novel-comparison-play" class="comparison-play" aria-label="Pause comparison" title="Pause comparison"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path class="comparison-play-icon" d="M8 5v14l11-7z"/><path class="comparison-pause-icon" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
+          <button type="button" id="novel-comparison-fullscreen" class="comparison-fullscreen" aria-label="Fullscreen comparison" title="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
         </div>
         <video id="novel-comparison-source" muted loop playsinline preload="metadata" hidden class="comparison-source"></video>
         <div class="comparison-navigation">
@@ -212,11 +215,12 @@
       <h2 id="applications-heading">Applications</h2>
       <h3>Video-to-video transfer</h3>
       <p class="motion-instructions">Extracting keypoints from a source video gives us a motion representation that can be rendered with a different person and background. Here, a woman’s walk is transferred to a new appearance and scene while retaining the motion.</p>
-      <div class="comparison-browser" id="transfer-comparison-browser" data-manifest="assets/qualitative/transfer-carousel.json" role="region" aria-roledescription="carousel" aria-label="Video-to-video transfer">
+      <div class="comparison-browser" id="transfer-comparison-browser" data-manifest="assets/qualitative/transfer-carousel.json?v=b1ce5ee20069" role="region" aria-roledescription="carousel" aria-label="Video-to-video transfer">
         <div class="comparison-stage" id="transfer-comparison-stage" style="--comparison-ratio: 0.6153846154">
           <canvas id="transfer-comparison-canvas" width="256" height="416" role="img" aria-label="Input keypoints on the left and generated video on the right" class="comparison-canvas"></canvas>
           <div class="comparison-labels" aria-hidden="true"><span>Input JKP</span><span>Generated</span></div>
           <button type="button" id="transfer-comparison-play" class="comparison-play" aria-label="Pause comparison" title="Pause comparison"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path class="comparison-play-icon" d="M8 5v14l11-7z"/><path class="comparison-pause-icon" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
+          <button type="button" id="transfer-comparison-fullscreen" class="comparison-fullscreen" aria-label="Fullscreen comparison" title="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
         </div>
         <video id="transfer-comparison-source" muted loop playsinline preload="metadata" hidden class="comparison-source"></video>
         <div class="comparison-navigation">
@@ -230,11 +234,12 @@
       <h3>Synthetic data for out-of-context action recognition</h3>
       <p class="motion-instructions">Actions often come with familiar objects and backgrounds. Keypoints let us keep the movement while changing those visual cues—for example, carrying a golf swing into a different setting without the club or course. Such videos could support training and evaluation that rely less on appearance shortcuts, in the spirit of Mimetics.</p>
       <p class="motion-instructions">The examples below transfer annotated actions into new contexts. They illustrate a way to build synthetic data; the benefit for downstream recognition remains to be evaluated.</p>
-      <div class="comparison-browser" id="synthetic-comparison-browser" data-manifest="assets/qualitative/synthetic-carousel.json" role="region" aria-roledescription="carousel" aria-label="Synthetic out-of-context actions">
+      <div class="comparison-browser" id="synthetic-comparison-browser" data-manifest="assets/qualitative/synthetic-carousel.json?v=1ddfd7ec1231" role="region" aria-roledescription="carousel" aria-label="Synthetic out-of-context actions">
         <div class="comparison-stage" id="synthetic-comparison-stage" style="--comparison-ratio: 0.6153846154">
           <canvas id="synthetic-comparison-canvas" width="256" height="416" role="img" aria-label="Input keypoints on the left and generated video on the right" class="comparison-canvas"></canvas>
           <div class="comparison-labels" aria-hidden="true"><span>Input JKP</span><span>Generated</span></div>
           <button type="button" id="synthetic-comparison-play" class="comparison-play" aria-label="Pause comparison" title="Pause comparison"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path class="comparison-play-icon" d="M8 5v14l11-7z"/><path class="comparison-pause-icon" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
+          <button type="button" id="synthetic-comparison-fullscreen" class="comparison-fullscreen" aria-label="Fullscreen comparison" title="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
         </div>
         <video id="synthetic-comparison-source" muted loop playsinline preload="metadata" hidden class="comparison-source"></video>
         <div class="comparison-navigation">

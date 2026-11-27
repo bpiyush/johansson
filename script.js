@@ -175,6 +175,7 @@ function initializeComparison(browser) {
   const comparisonCanvas = browser.querySelector('.comparison-canvas');
   const comparisonContext = comparisonCanvas.getContext('2d');
   const comparisonPlay = browser.querySelector('.comparison-play');
+  const comparisonFullscreen = browser.querySelector('.comparison-fullscreen');
   const comparisonStatus = browser.querySelector('.comparison-status');
   let comparisons = [];
   let comparisonIndex = 0;
@@ -256,6 +257,18 @@ function initializeComparison(browser) {
     comparisonPaused = !comparisonPaused;
     comparisonStatus.textContent = '';
     updateComparisonPlayback();
+  });
+  comparisonFullscreen.hidden = !document.fullscreenEnabled;
+  comparisonFullscreen.addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement === comparisonStage) await document.exitFullscreen();
+      else await comparisonStage.requestFullscreen();
+    } catch { comparisonStatus.textContent = 'Fullscreen is unavailable in this browser.'; }
+  });
+  document.addEventListener('fullscreenchange', () => {
+    const label = document.fullscreenElement === comparisonStage ? 'Exit fullscreen' : 'Fullscreen comparison';
+    comparisonFullscreen.setAttribute('aria-label', label);
+    comparisonFullscreen.title = label;
   });
   browser.querySelector('.comparison-previous').addEventListener('click', () => showComparison(comparisonIndex - 1));
   browser.querySelector('.comparison-next').addEventListener('click', () => showComparison(comparisonIndex + 1));

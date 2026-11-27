@@ -134,9 +134,9 @@ footer a { display: inline-block; margin-top: 6px; }
 .comparison-canvas { display: block; width: 100%; height: auto; }
 .comparison-labels { position: absolute; inset: 12px 0 auto; display: grid; grid-template-columns: repeat(var(--panel-count, 2), 1fr); justify-items: center; pointer-events: none; }
 .comparison-labels span { padding: 3px 8px; background: rgb(0 0 0 / .65); color: #fff; border-radius: 3px; font-size: .875rem; }
-.comparison-play { position: absolute; bottom: 10px; right: 10px; display: grid; place-items: center; width: 36px; height: 36px; padding: 7px; background: rgb(0 0 0 / .6); border: 0; border-radius: 50%; color: #fff; }
-.comparison-play:hover { background: rgb(0 0 0 / .85); }
-.comparison-play svg { width: 22px; height: 22px; }
+.comparison-play, .comparison-fullscreen { position: absolute; bottom: 10px; right: 10px; display: grid; place-items: center; width: 36px; height: 36px; padding: 7px; background: rgb(0 0 0 / .6); border: 0; border-radius: 50%; color: #fff; }
+.comparison-play:hover, .comparison-fullscreen:hover { background: rgb(0 0 0 / .85); }
+.comparison-play svg, .comparison-fullscreen svg { width: 22px; height: 22px; }
 .comparison-play-icon { display: none; }
 .comparison-play.is-paused .comparison-play-icon { display: initial; }
 .comparison-play.is-paused .comparison-pause-icon { display: none; }
@@ -156,3 +156,7 @@ footer a { display: inline-block; margin-top: 6px; }
   .comparison-labels { top: 7px; left: 7px; right: 7px; }
   .comparison-labels span { font-size: 12px; padding: 2px 5px; }
 }
+
+.comparison-play { right: 52px; }
+.comparison-stage:fullscreen { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: #000; }
+.comparison-stage:fullscreen .comparison-canvas { width: 100%; height: 100%; object-fit: contain; }

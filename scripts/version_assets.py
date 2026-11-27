@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run before publishing to refresh CSS/JS URLs whenever their contents change."""
+"""Run before publishing to refresh CSS/JS and gallery manifest URLs whenever their contents change."""
 import hashlib
 from pathlib import Path
 import re
@@ -15,4 +15,10 @@ for asset in ('style.css', 'script.js'):
     )
     if count != 1:
         raise SystemExit(f'Expected exactly one reference to {asset}, found {count}')
+def version_manifest(match):
+    asset = match.group(1)
+    version = hashlib.sha256((root / asset).read_bytes()).hexdigest()[:12]
+    return f'data-manifest="{asset}?v={version}"'
+
+html = re.sub(r'data-manifest="([^"?]+)(?:\?v=[^"]*)?"', version_manifest, html)
 page.write_text(html)
