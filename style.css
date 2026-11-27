@@ -22,7 +22,8 @@ h1 > span { display: block; font-size: .77em; letter-spacing: -.018em; margin-to
 .authors > div > span:not(.author-name) { font-size: .875rem; color: var(--muted); }
 nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 25px; font-size: .9375rem; }
 nav a { text-decoration: none; }
-.teaser { padding-top: 45px; }
+.overview { padding-top: 45px; }
+.overview video { aspect-ratio: 16 / 9; height: auto; }
 .teaser h2 { text-align: center; font-size: 1.7rem; margin: 0 0 8px; }
 .lead { text-align: center; color: #4b4e52; margin: 0 0 25px; line-height: 1.6; }
 figure { margin: 0; }
@@ -73,7 +74,7 @@ footer a { display: inline-block; margin-top: 6px; }
   .authors { flex-wrap: wrap; gap: 15px 24px; margin: 26px 0 22px; }
   .authors > div { min-width: 145px; }
   nav { gap: 17px; font-size: .875rem; }
-  .teaser { padding-top: 31px; }
+  .overview { padding-top: 31px; }
   .desktop-break { display: none; }
   .video-pair { grid-template-columns: 1fr; gap: 17px; }
   .demo-controls { flex-wrap: wrap; }
