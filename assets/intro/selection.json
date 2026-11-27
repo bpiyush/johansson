@@ -1,14 +1,14 @@
 [
   {
-    "id": "jkp_rgb_20260818_020644_ce7aa487",
-    "description": "Johansson keypoints: one person",
+    "id": "jkp_rgb_20260823_183348_662d57c7",
+    "description": "Johansson keypoints: one person kicking (landscape)",
     "manual_label": "Johansson keypoints",
-    "video": "assets/qualitative/johansson-keypoints/jkp_rgb_20260818_020644_ce7aa487/input.mp4",
-    "poster": "assets/qualitative/johansson-keypoints/jkp_rgb_20260818_020644_ce7aa487/input.jpg",
-    "width": 256,
-    "height": 448,
-    "duration": 4.913043,
-    "sha256": "9ef347ac3b78e2c2d1e7e3096b7d6b2a9e68ac5a2de8788170b853062a6a2561"
+    "video": "assets/qualitative/johansson-keypoints/jkp_rgb_20260823_183348_662d57c7/input.mp4",
+    "poster": "assets/qualitative/johansson-keypoints/jkp_rgb_20260823_183348_662d57c7/input.jpg",
+    "width": 640,
+    "height": 352,
+    "duration": 5.0,
+    "sha256": "f6a1389612cd0888a505c4db2dc1319d48baf90db2a9d0bd3b2c0711d3371f9e"
   },
   {
     "id": "jkp_rgb_20260818_021719_9c50b6a6",

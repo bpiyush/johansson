@@ -2,11 +2,11 @@
 
 The opening strip uses three manually labeled **input** videos and two original high-resolution SpookyBench inputs, with no generated outputs or answer labels. `selection.json` records their source IDs, selection rationale, native dimensions, duration, and input-file checksums.
 
-The examples are a single person walking, two people walking, the hidden-bird illusion, and two native 960×540 SpookyBench stimuli (a heart shape and a butterfly). The bird input is the 768×384 version retained by the preprocessing resolution threshold. Its generated result is irrelevant to this input-only interaction.
+The examples are a single person kicking in a landscape frame, two people walking, the hidden-bird illusion, and two native 960×540 SpookyBench stimuli (a heart shape and a butterfly). The bird input is the 768×384 version retained by the preprocessing resolution threshold. Its generated result is irrelevant to this input-only interaction.
 
 The first three MP4s and midpoint posters are referenced directly from their respective `assets/qualitative/<category>/<id>/` folders. The two original SpookyBench examples and lossless midpoint PNG posters live in `assets/intro/spookybench/`. They replace the earlier 480×256 processed examples in the strip. Each video keeps its natural aspect ratio at a shared display height; the strip spans the viewport with 16-pixel side margins and adds no letterboxing.
 
-Videos start paused. Mouse hover plays one video; leaving it freezes the current frame. Touch users tap to toggle playback, and keyboard users focus a video and press Enter or Space. Previous/Next move one video at a time; the strip also supports horizontal swipe and keyboard Left/Right. Scrolling the strip or leaving it pauses playback. Native video controls and horizontal scrolling remain available without JavaScript. Reduced-motion preferences disable smooth strip transitions.
+Videos autoplay muted and loop together in a continuous leftward strip (32 pixels per second). Repeated groups cover the viewport and wrap without a gap; all five examples share a compact display height (up to 240 pixels on desktop, 160 on mobile). There are no hover or click handlers on the videos. A single Pause motion / Play motion button controls playback and scrolling. Motion pauses while the strip is off-screen or the tab is hidden, then resumes. Visitors who request reduced motion start paused and can opt in with Play motion. Without JavaScript, native video controls and horizontal scrolling remain available.
 
 ## SpookyBench attribution
 

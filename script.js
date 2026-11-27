@@ -49,123 +49,84 @@ choices.forEach(button => button.addEventListener('click', () => {
   updateButton();
 }));
 
-// The introductory stimuli stay still until the visitor chooses to watch.
+// Repeat the five inputs as a continuous, left-moving strip.
 const strip = document.querySelector('#motion-strip');
-const stimulusCards = [...strip.querySelectorAll('.stimulus-card')];
-const stimulusVideos = stimulusCards.map(card => card.querySelector('video'));
-const motionPrevious = document.querySelector('#motion-previous');
-const motionNext = document.querySelector('#motion-next');
-const motionPosition = document.querySelector('#motion-position');
+const track = strip.querySelector('.motion-track');
+const originalGroup = track.querySelector('.motion-group');
+const motionToggle = document.querySelector('#motion-toggle');
 const motionStatus = document.querySelector('#motion-status');
-let activeStimulus = null;
-let requestedPosition = null;
-let settleTimer;
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let motionPaused = reducedMotion.matches;
+let stripVisible = true;
+let groupWidth = 0;
+let offset = 0;
+let frame = null;
+let previousTime = null;
 
-function stopStimuli(except = null) {
-  activeStimulus = except;
-  stimulusVideos.forEach(video => { if (video !== except) video.pause(); });
+function animateStrip(time) {
+  if (previousTime !== null) offset = (offset + Math.min(time - previousTime, 100) * 0.032) % groupWidth;
+  track.style.transform = `translateX(${-offset}px)`;
+  previousTime = time;
+  frame = requestAnimationFrame(animateStrip);
 }
 
-async function playStimulus(video) {
-  stopStimuli(video);
-  try {
-    await video.play();
-    if (activeStimulus !== video) video.pause();
-  } catch {
-    if (activeStimulus === video) {
-      activeStimulus = null;
-      motionStatus.textContent = 'Playback could not start. Tap or click the video to try again.';
-    }
+function updateMotion() {
+  const running = !motionPaused && stripVisible && !document.hidden;
+  motionToggle.textContent = motionPaused ? 'Play motion' : 'Pause motion';
+  track.querySelectorAll('video').forEach(video => {
+    if (running) video.play().catch(error => {
+      if (error.name === 'AbortError' || motionPaused || !stripVisible || document.hidden) return;
+      motionStatus.textContent = 'If playback is blocked, press Play motion to start the videos.';
+      motionPaused = true;
+      updateMotion();
+    });
+    else video.pause();
+  });
+  if (running && frame === null) frame = requestAnimationFrame(animateStrip);
+  if (!running && frame !== null) {
+    cancelAnimationFrame(frame);
+    frame = null;
+    previousTime = null;
   }
 }
 
-function toggleStimulus(video) {
-  if (video.paused) playStimulus(video);
-  else stopStimuli();
-}
-
-stimulusVideos.forEach((video, index) => {
-  video.controls = false;
-  video.tabIndex = 0;
-  video.setAttribute('role', 'button');
-  video.setAttribute('aria-pressed', 'false');
-  video.setAttribute('aria-label', `Play or pause motion stimulus ${index + 1}`);
-  const state = stimulusCards[index].querySelector('.stimulus-state');
-  const reflectPlayback = () => {
-    video.setAttribute('aria-pressed', String(!video.paused));
-    state.textContent = video.paused ? 'Paused' : 'Playing';
-  };
-  video.addEventListener('play', reflectPlayback);
-  video.addEventListener('pause', reflectPlayback);
-  video.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse' && matchMedia('(hover: hover)').matches) playStimulus(video);
-  });
-  video.addEventListener('pointerleave', event => {
-    if (event.pointerType === 'mouse' && activeStimulus === video) stopStimuli();
-  });
-  video.addEventListener('click', () => toggleStimulus(video));
-  video.addEventListener('keydown', event => {
-    if (event.key === 'Enter' || event.code === 'Space') {
-      event.preventDefault();
-      toggleStimulus(video);
-    }
-  });
-  video.addEventListener('blur', () => { if (activeStimulus === video) stopStimuli(); });
-});
-
-function stripGeometry() {
-  const max = Math.max(0, strip.scrollWidth - strip.clientWidth);
-  const origin = stimulusCards[0].offsetLeft;
-  const positions = [...new Set(stimulusCards.map(card => Math.min(max, card.offsetLeft - origin)))];
-  return {positions, max, origin};
-}
-
-function updateMotionNavigation(position = null) {
-  const {max, origin} = stripGeometry();
-  const left = Math.min(max, Math.max(0, position ?? strip.scrollLeft));
-  const visible = stimulusCards.map((card, index) => ({index, left: card.offsetLeft - origin, width: card.getBoundingClientRect().width}))
-    .filter(card => card.left + card.width > left + 2 && card.left < left + strip.clientWidth - 2);
-  const first = visible[0].index + 1, last = visible.at(-1).index + 1;
-  motionPrevious.disabled = left <= 1;
-  motionNext.disabled = left >= max - 1;
-  motionPosition.textContent = first === last ? `${first} of ${stimulusCards.length}` : `${first}–${last} of ${stimulusCards.length}`;
-}
-
-function moveStimuli(direction) {
-  stopStimuli();
-  const {positions, max} = stripGeometry();
-  const current = requestedPosition ?? strip.scrollLeft;
-  requestedPosition = direction > 0 ? (positions.find(position => position > current + 2) ?? max)
-    : ([...positions].reverse().find(position => position < current - 2) ?? 0);
-  strip.scrollTo({left: requestedPosition, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
-  updateMotionNavigation(requestedPosition);
-}
-
-motionPrevious.addEventListener('click', () => moveStimuli(-1));
-motionNext.addEventListener('click', () => moveStimuli(1));
-strip.addEventListener('scroll', () => {
-  stopStimuli();
-  clearTimeout(settleTimer);
-  settleTimer = setTimeout(() => {
-    requestedPosition = null;
-    updateMotionNavigation();
-    // A focused or partially visible card can scroll into view as it is hovered.
-    if (matchMedia('(hover: hover)').matches) {
-      const hovered = stimulusVideos.find(video => video.matches(':hover'));
-      if (hovered) playStimulus(hovered);
-    }
-  }, 150);
-}, {passive: true});
-strip.addEventListener('keydown', event => {
-  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-    event.preventDefault();
-    moveStimuli(event.key === 'ArrowLeft' ? -1 : 1);
+function fillStrip() {
+  groupWidth = originalGroup.getBoundingClientRect().width;
+  // Cover even very wide displays, plus one complete repeat for the wrap.
+  const copies = Math.max(2, Math.ceil(strip.clientWidth / groupWidth) + 1);
+  while (track.children.length > copies) track.lastElementChild.remove();
+  while (track.children.length < copies) {
+    const copy = originalGroup.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    copy.inert = true;
+    copy.querySelectorAll('video').forEach((video, index) => {
+      video.addEventListener('loadedmetadata', () => {
+        video.currentTime = originalGroup.querySelectorAll('video')[index].currentTime;
+      }, {once: true});
+    });
+    track.append(copy);
   }
+  offset %= groupWidth;
+  track.style.transform = `translateX(${-offset}px)`;
+  updateMotion();
+}
+
+originalGroup.querySelectorAll('video').forEach(video => { video.controls = false; });
+strip.classList.add('is-looping');
+document.querySelector('.motion-controls').hidden = false;
+motionToggle.addEventListener('click', () => {
+  motionPaused = !motionPaused;
+  motionStatus.textContent = '';
+  updateMotion();
 });
-window.addEventListener('resize', () => { requestedPosition = null; updateMotionNavigation(); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) stopStimuli(); });
+reducedMotion.addEventListener('change', event => {
+  motionPaused = event.matches;
+  updateMotion();
+});
+document.addEventListener('visibilitychange', updateMotion);
 new IntersectionObserver(entries => {
-  if (!entries[0].isIntersecting) stopStimuli();
+  stripVisible = entries[0].isIntersecting;
+  updateMotion();
 }).observe(strip);
-document.querySelector('#motion-navigation').hidden = false;
-updateMotionNavigation();
+new ResizeObserver(fillStrip).observe(strip);
+fillStrip();
