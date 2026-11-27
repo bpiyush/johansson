@@ -1,0 +1,38 @@
+{
+  "example_id": "S001C001P001R001A006_rgb",
+  "source_sha256": "869cf072ee391ddff49daa19010ad4ae6100aa052578e7accb6439a72eae8719",
+  "measured_video": {
+    "codec": "h264",
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "frames": 75,
+    "bytes": 814891
+  },
+  "coordinate_payload_estimate": {
+    "people": 1,
+    "body_keypoints_per_person": 18,
+    "coordinates_per_keypoint": 2,
+    "bytes_per_coordinate": 2,
+    "encoding": "uint16 pixel x/y, with a reserved value for missing joints",
+    "bytes_per_clip": 5400,
+    "formula": "75 frames * 1 person * 18 keypoints * 2 coordinates * 2 bytes",
+    "excludes": [
+      "headers and other metadata",
+      "shared generator and text-encoder weights",
+      "decoding compute"
+    ],
+    "status": "Storage calculation; not a measured coordinate-codec or reconstruction-fidelity benchmark"
+  },
+  "extrapolation": {
+    "clips": 10000,
+    "keypoint_bytes": 54000000,
+    "h264_bytes": 8148910000,
+    "assumption": "Clips with the same duration/person count and similar H.264 file sizes as this example",
+    "decimal_units": {
+      "KB": 1000,
+      "MB": 1000000,
+      "GB": 1000000000
+    }
+  }
+}

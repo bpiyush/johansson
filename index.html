@@ -12,7 +12,7 @@
   <meta property="og:image" content="https://bpiyush.github.io/johansson/assets/01_01_PLD_gen.jpg">
   <link rel="canonical" href="https://bpiyush.github.io/johansson/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=9d444c136db9">
+  <link rel="stylesheet" href="style.css?v=6ee47573bfcf">
   <script src="script.js?v=eae09bb84e43" defer></script>
   <title>Recognition-by-Imagination: A Generative Approach to Form-from-Motion</title>
 </head>
@@ -248,6 +248,24 @@
 
     <section id="applications" class="prose" aria-labelledby="applications-heading">
       <h2 id="applications-heading">Applications</h2>
+      <h3 id="motion-compression">Motion Compression</h3>
+      <p class="motion-instructions">If what matters is the action a person performs, we can store their moving keypoints instead of the full RGB video. RBI can turn those keypoints back into a realistic depiction of the action, imagining the person’s appearance and surroundings. The goal is to preserve the action, rather than reconstruct the original pixels.</p>
+      <p class="motion-instructions">For a concrete example, take a 2.5-second clip of one person: 75 frames at 30 fps. Storing 18 body keypoints per frame as 16-bit <em>x</em> and <em>y</em> coordinates needs just <strong>5.4 KB</strong>. The original 1080p H.264 MP4 in this example is <strong>814.9 KB</strong>.</p>
+      <table class="compression-table">
+        <caption>Storage for 10,000 similar clips</caption>
+        <thead><tr><th scope="col">Representation</th><th scope="col">One clip</th><th scope="col">10,000 clips</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Body-keypoint coordinates</th><td>5.4 KB</td><td><strong>54,000 KB (54 MB)</strong></td></tr>
+          <tr><th scope="row">Original RGB · H.264 MP4</th><td>814.9 KB</td><td><strong>8.15 GB</strong></td></tr>
+        </tbody>
+      </table>
+      <p class="compression-note">About <strong>151× less storage for the motion payload</strong> in this example. The 10,000-clip comparison is an extrapolation, not a measured dataset total. It excludes metadata and shared model weights; sizes vary with duration, number of people, and video encoding.</p>
+      <details class="compression-details">
+        <summary>How the estimate is calculated</summary>
+        <p>75 frames × 18 keypoints × 2 coordinates × 2 bytes = 5,400 bytes per clip. Missing keypoints can use a reserved coordinate value. The H.264 baseline is the measured 814,891-byte NTU clip <code>S001C001P001R001A006_rgb</code>. Multiplying each by 10,000 gives 54,000,000 and 8,148,910,000 bytes respectively. Units are decimal (1 KB = 1,000 bytes).</p>
+        <p>This estimates storing coordinates and rendering them as keypoint-video input at decoding time; it is not the file size of an encoded keypoint MP4 or a validated compression codec. <a href="assets/motion-compression.json">Measurement and calculation details</a>.</p>
+      </details>
+
       <h3>Video-to-video transfer</h3>
       <p class="motion-instructions">Extracting keypoints from a source video gives us a motion representation that can be rendered with a different person and background. Here, a woman’s walk is transferred to a new appearance and scene while retaining the motion.</p>
       <div class="comparison-browser" id="transfer-comparison-browser" data-manifest="assets/qualitative/transfer-carousel.json?v=b1ce5ee20069" role="region" aria-roledescription="carousel" aria-label="Video-to-video transfer">

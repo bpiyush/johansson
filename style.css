@@ -190,3 +190,17 @@ footer a { display: inline-block; margin-top: 6px; }
 .results-grid .comparison-labels span { font-size: .875rem; padding: 2px 6px; }
 .results-grid .comparison-stage:fullscreen { aspect-ratio: auto; }
 .results-grid .comparison-stage:fullscreen .comparison-canvas { height: 100%; object-fit: contain; }
+
+.compression-table { width: 100%; border-collapse: collapse; margin: 20px 0 12px; font-size: 1rem; line-height: 1.5; }
+.compression-table caption { text-align: left; font-weight: 600; margin-bottom: 10px; }
+.compression-table th, .compression-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+.compression-table thead th { background: #f5f6f7; }
+.compression-table tbody th { font-weight: 400; }
+.compression-note, .compression-details { color: var(--muted); font-size: .875rem; line-height: 1.6; }
+.compression-details { margin-bottom: 26px; }
+.compression-details summary { cursor: pointer; color: var(--link); }
+.compression-details code { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .compression-table { font-size: .875rem; }
+  .compression-table th, .compression-table td { padding: 8px 6px; }
+}
