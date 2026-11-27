@@ -9,7 +9,7 @@ The public selections are recorded in `carousel.json`, `psychophysics-carousel.j
 
 ## Playback and framing
 
-Each viewer decodes a single composite video and draws its panels on a canvas. Input and output are shown side by side, sharing one video clock. The walking transfer retains its horizontal triptych; synthetic-data examples stack the three panels vertically at full text-column width. Viewers pause when off-screen and load only their currently selected example.
+Each viewer decodes a single composite video and draws its panels on a canvas. Input and output are shown side by side, sharing one video clock. Both the walking transfer and synthetic-data examples show their three panels in a horizontal row at full text-column width. Viewers pause when off-screen and load only their currently selected example.
 
 All viewers span the text column. Side-by-side videos narrower than 16:9 are centered in a landscape canvas with plain padding; the subject is never stretched or cropped to fill it. Source pixels and timings are retained for existing prepared comparisons. Display scaling follows the responsive text-column width.
 

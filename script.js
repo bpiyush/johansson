@@ -193,16 +193,9 @@ function initializeComparison(browser) {
     const panels = item.layout === 'triptych' ? 3 : 2;
     comparisonContext.fillStyle = '#111';
     comparisonContext.fillRect(0, 0, width, height);
-    if (browser.dataset.layout === 'stacked') {
-      for (let panel = 0; panel < panels; panel++) {
-        comparisonContext.drawImage(source, panel * item.width, 0, item.width, item.height,
-          0, panel * item.height, item.width, item.height);
-      }
-    } else {
-      const totalWidth = item.width * panels;
-      comparisonContext.drawImage(source, 0, 0, totalWidth, item.height,
-        (width - totalWidth) / 2, 0, totalWidth, height);
-    }
+    const totalWidth = item.width * panels;
+    comparisonContext.drawImage(source, 0, 0, totalWidth, item.height,
+      (width - totalWidth) / 2, 0, totalWidth, height);
   }
   function animateComparison() {
     drawComparison();
@@ -240,17 +233,15 @@ function initializeComparison(browser) {
     comparisonPaused = false;
     comparisonSource.pause();
     const panels = item.layout === 'triptych' ? 3 : 2;
-    const stacked = browser.dataset.layout === 'stacked';
-    comparisonCanvas.width = stacked ? item.width : Math.max(item.width * panels, Math.round(item.height * 16 / 9));
-    comparisonCanvas.height = item.height * (stacked ? panels : 1);
-    comparisonStage.classList.toggle('is-stacked', stacked);
+    comparisonCanvas.width = Math.max(item.width * panels, Math.round(item.height * 16 / 9));
+    comparisonCanvas.height = item.height;
     comparisonStage.style.setProperty('--panel-count', panels);
     const labels = browser.querySelector('.comparison-labels');
     labels.replaceChildren();
     const names = item.layout === 'triptych' ? ['Source', 'Keypoints', 'Generated'] : [item.leftLabel || 'Input JKP', 'Generated'];
     names.forEach(name => { const label = document.createElement('span'); label.textContent = name; labels.append(label); });
     browser.querySelector('.comparison-navigation').classList.toggle('is-single', comparisons.length === 1);
-    comparisonCanvas.setAttribute('aria-label', `${item.group}: ${item.title}. ${item.layout === 'triptych' ? `Source video, keypoints, and generated video, ${stacked ? 'from top to bottom' : 'from left to right'}.` : `${item.leftLabel || 'Input keypoints'} on the left, generated video on the right.`}`);
+    comparisonCanvas.setAttribute('aria-label', `${item.group}: ${item.title}. ${item.layout === 'triptych' ? `Source video, keypoints, and generated video, from left to right.` : `${item.leftLabel || 'Input keypoints'} on the left, generated video on the right.`}`);
     comparisonPoster = new Image();
     comparisonPoster.onload = () => { if (request === comparisonRequest) drawComparison(); };
     comparisonPoster.src = item.poster;

@@ -156,6 +156,3 @@ footer a { display: inline-block; margin-top: 6px; }
   .comparison-labels { top: 7px; left: 7px; right: 7px; }
   .comparison-labels span { font-size: 12px; padding: 2px 5px; }
 }
-
-.comparison-stage.is-stacked .comparison-labels { inset: 0; grid-template-columns: 1fr; grid-template-rows: repeat(var(--panel-count, 3), 1fr); align-items: start; }
-.comparison-stage.is-stacked .comparison-labels span { margin-top: 12px; }
