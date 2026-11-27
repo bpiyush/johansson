@@ -1,0 +1,57 @@
+[
+  {
+    "id": "jkp_rgb_20260818_020644_ce7aa487",
+    "description": "Johansson keypoints: one person",
+    "manual_label": "Johansson keypoints",
+    "video": "assets/qualitative/johansson-keypoints/jkp_rgb_20260818_020644_ce7aa487/input.mp4",
+    "poster": "assets/qualitative/johansson-keypoints/jkp_rgb_20260818_020644_ce7aa487/input.jpg",
+    "width": 256,
+    "height": 448,
+    "duration": 4.913043,
+    "sha256": "9ef347ac3b78e2c2d1e7e3096b7d6b2a9e68ac5a2de8788170b853062a6a2561"
+  },
+  {
+    "id": "jkp_rgb_20260818_021719_9c50b6a6",
+    "description": "Johansson keypoints: two people",
+    "manual_label": "Johansson keypoints",
+    "video": "assets/qualitative/johansson-keypoints/jkp_rgb_20260818_021719_9c50b6a6/input.mp4",
+    "poster": "assets/qualitative/johansson-keypoints/jkp_rgb_20260818_021719_9c50b6a6/input.jpg",
+    "width": 416,
+    "height": 256,
+    "duration": 5.8,
+    "sha256": "4405e83ff8a809b4d5b56d83ec94cf1300e32071315b4a71e373c209ba4e6c58"
+  },
+  {
+    "id": "jkp_rgb_20260830_172104_d01dee93",
+    "description": "Hidden bird illusion",
+    "manual_label": "Psychophysics test",
+    "video": "assets/qualitative/psychophysics/jkp_rgb_20260830_172104_d01dee93/input.mp4",
+    "poster": "assets/qualitative/psychophysics/jkp_rgb_20260830_172104_d01dee93/input.jpg",
+    "width": 768,
+    "height": 384,
+    "duration": 4.1,
+    "sha256": "fcded35aab70228f6e20d22d5a6c0b20d8517a7d5778c74a4b99b5d4ecb85984"
+  },
+  {
+    "id": "jkp_rgb_20260830_174758_4da71622",
+    "description": "SpookyBench: shape",
+    "manual_label": "Psychophysics test",
+    "video": "assets/qualitative/psychophysics/jkp_rgb_20260830_174758_4da71622/input.mp4",
+    "poster": "assets/qualitative/psychophysics/jkp_rgb_20260830_174758_4da71622/input.jpg",
+    "width": 480,
+    "height": 256,
+    "duration": 5.046512,
+    "sha256": "5d3443aa8c06be5948329aab3a2b744707bd61acf78ef95ecb45fca77c1f0433"
+  },
+  {
+    "id": "jkp_rgb_20260830_173952_2b8090c0",
+    "description": "SpookyBench: animal shape",
+    "manual_label": "Psychophysics test",
+    "video": "assets/qualitative/psychophysics/jkp_rgb_20260830_173952_2b8090c0/input.mp4",
+    "poster": "assets/qualitative/psychophysics/jkp_rgb_20260830_173952_2b8090c0/input.jpg",
+    "width": 480,
+    "height": 256,
+    "duration": 5.055556,
+    "sha256": "44fa143436d1f6832254473d75251e27d2348d97abdd1b252ddc462be670bc0f"
+  }
+]

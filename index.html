@@ -35,6 +35,50 @@
   </header>
 
   <main id="main">
+    <section id="motion" class="motion-intro" aria-labelledby="motion-heading">
+      <h2 id="motion-heading">What do you see in this video?</h2>
+      <p class="motion-instructions"><span class="hover-instruction">Hover over a video to play it. Move away to pause.</span><span class="touch-instruction">Tap a video to play it. Tap again to pause.</span></p>
+      <div class="motion-strip" id="motion-strip" role="region" aria-roledescription="carousel" aria-label="Form-from-motion examples">
+        <figure class="stimulus-card">
+          <video controls muted loop playsinline preload="none" poster="assets/qualitative/johansson-keypoints/jkp_rgb_20260818_020644_ce7aa487/input.jpg" aria-label="Motion stimulus 1">
+            <source src="assets/qualitative/johansson-keypoints/jkp_rgb_20260818_020644_ce7aa487/input.mp4" type="video/mp4">
+          </video>
+          <figcaption class="stimulus-state" aria-hidden="true">Paused</figcaption>
+        </figure>
+        <figure class="stimulus-card">
+          <video controls muted loop playsinline preload="none" poster="assets/qualitative/johansson-keypoints/jkp_rgb_20260818_021719_9c50b6a6/input.jpg" aria-label="Motion stimulus 2">
+            <source src="assets/qualitative/johansson-keypoints/jkp_rgb_20260818_021719_9c50b6a6/input.mp4" type="video/mp4">
+          </video>
+          <figcaption class="stimulus-state" aria-hidden="true">Paused</figcaption>
+        </figure>
+        <figure class="stimulus-card">
+          <video controls muted loop playsinline preload="none" poster="assets/qualitative/psychophysics/jkp_rgb_20260830_172104_d01dee93/input.jpg" aria-label="Motion stimulus 3">
+            <source src="assets/qualitative/psychophysics/jkp_rgb_20260830_172104_d01dee93/input.mp4" type="video/mp4">
+          </video>
+          <figcaption class="stimulus-state" aria-hidden="true">Paused</figcaption>
+        </figure>
+        <figure class="stimulus-card">
+          <video controls muted loop playsinline preload="none" poster="assets/qualitative/psychophysics/jkp_rgb_20260830_174758_4da71622/input.jpg" aria-label="Motion stimulus 4">
+            <source src="assets/qualitative/psychophysics/jkp_rgb_20260830_174758_4da71622/input.mp4" type="video/mp4">
+          </video>
+          <figcaption class="stimulus-state" aria-hidden="true">Paused</figcaption>
+        </figure>
+        <figure class="stimulus-card">
+          <video controls muted loop playsinline preload="none" poster="assets/qualitative/psychophysics/jkp_rgb_20260830_173952_2b8090c0/input.jpg" aria-label="Motion stimulus 5">
+            <source src="assets/qualitative/psychophysics/jkp_rgb_20260830_173952_2b8090c0/input.mp4" type="video/mp4">
+          </video>
+          <figcaption class="stimulus-state" aria-hidden="true">Paused</figcaption>
+        </figure>
+      </div>
+      <div class="motion-navigation" id="motion-navigation" hidden>
+        <button type="button" id="motion-previous" aria-controls="motion-strip" aria-label="Show previous video" disabled>Previous</button>
+        <span id="motion-position" aria-live="polite">1–3 of 5</span>
+        <button type="button" id="motion-next" aria-controls="motion-strip" aria-label="Show next video">Next</button>
+      </div>
+      <p class="motion-caption">The signal is in the motion. Watch a form or action emerge as the image starts to move, then pause it again.</p>
+      <p class="visually-hidden" id="motion-status" role="status"></p>
+    </section>
+
     <section id="overview" class="overview" aria-labelledby="overview-heading">
       <div class="prose">
         <h2 id="overview-heading">Paper overview</h2>
