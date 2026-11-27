@@ -13,17 +13,16 @@
     "source": "/users/oxfd2046/projects/ltx2/gradio_demo/outputs/jkp_rgb_20260822_165933_b8c57b4a_side_by_side.mp4"
   },
   {
-    "id": "jkp_rgb_20260821_155948_62a15df9",
-    "title": "Hand motion",
+    "id": "jkp_rgb_20260821_143909_dc33f8ec",
+    "title": "Hand waving",
     "group": "Event camera",
     "width": 512,
     "height": 512,
-    "video": "assets/qualitative/event-camera/jkp_rgb_20260821_155948_62a15df9/pair.mp4",
-    "poster": "assets/qualitative/event-camera/jkp_rgb_20260821_155948_62a15df9/pair.jpg",
+    "video": "assets/qualitative/event-camera/jkp_rgb_20260821_143909_dc33f8ec/pair.mp4",
+    "poster": "assets/qualitative/event-camera/jkp_rgb_20260821_143909_dc33f8ec/pair.jpg",
     "leftLabel": "Events",
     "manual_label": "Event-camera",
-    "comments": "This is an interesting example where it works on event-camera inputs.",
-    "source": "/users/oxfd2046/projects/ltx2/gradio_demo/outputs/jkp_rgb_20260821_155948_62a15df9_side_by_side.mp4"
+    "comments": "This is an interesting example where it works on event-camera inputs."
   },
   {
     "id": "jkp_rgb_20260820_201121_b9b034ed",
