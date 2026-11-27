@@ -39,33 +39,33 @@
       <h2 id="motion-heading">What do you see in this video?</h2>
       <p class="motion-instructions"><span class="hover-instruction">Hover over a video to play it. Move away to pause.</span><span class="touch-instruction">Tap a video to play it. Tap again to pause.</span></p>
       <div class="motion-strip" id="motion-strip" role="region" aria-roledescription="carousel" aria-label="Form-from-motion examples">
-        <figure class="stimulus-card">
+        <figure class="stimulus-card" style="--video-ratio: 0.5714285714">
           <video controls muted loop playsinline preload="none" poster="assets/qualitative/johansson-keypoints/jkp_rgb_20260818_020644_ce7aa487/input.jpg" aria-label="Motion stimulus 1">
             <source src="assets/qualitative/johansson-keypoints/jkp_rgb_20260818_020644_ce7aa487/input.mp4" type="video/mp4">
           </video>
           <figcaption class="stimulus-state" aria-hidden="true">Paused</figcaption>
         </figure>
-        <figure class="stimulus-card">
+        <figure class="stimulus-card" style="--video-ratio: 1.6250000000">
           <video controls muted loop playsinline preload="none" poster="assets/qualitative/johansson-keypoints/jkp_rgb_20260818_021719_9c50b6a6/input.jpg" aria-label="Motion stimulus 2">
             <source src="assets/qualitative/johansson-keypoints/jkp_rgb_20260818_021719_9c50b6a6/input.mp4" type="video/mp4">
           </video>
           <figcaption class="stimulus-state" aria-hidden="true">Paused</figcaption>
         </figure>
-        <figure class="stimulus-card">
+        <figure class="stimulus-card" style="--video-ratio: 2.0000000000">
           <video controls muted loop playsinline preload="none" poster="assets/qualitative/psychophysics/jkp_rgb_20260830_172104_d01dee93/input.jpg" aria-label="Motion stimulus 3">
             <source src="assets/qualitative/psychophysics/jkp_rgb_20260830_172104_d01dee93/input.mp4" type="video/mp4">
           </video>
           <figcaption class="stimulus-state" aria-hidden="true">Paused</figcaption>
         </figure>
-        <figure class="stimulus-card">
-          <video controls muted loop playsinline preload="none" poster="assets/qualitative/psychophysics/jkp_rgb_20260830_174758_4da71622/input.jpg" aria-label="Motion stimulus 4">
-            <source src="assets/qualitative/psychophysics/jkp_rgb_20260830_174758_4da71622/input.mp4" type="video/mp4">
+        <figure class="stimulus-card" style="--video-ratio: 1.7777777778">
+          <video controls muted loop playsinline preload="none" poster="assets/intro/spookybench/08ab8fdbbe48.png" aria-label="Motion stimulus 4">
+            <source src="assets/intro/spookybench/08ab8fdbbe48.mp4" type="video/mp4">
           </video>
           <figcaption class="stimulus-state" aria-hidden="true">Paused</figcaption>
         </figure>
-        <figure class="stimulus-card">
-          <video controls muted loop playsinline preload="none" poster="assets/qualitative/psychophysics/jkp_rgb_20260830_173952_2b8090c0/input.jpg" aria-label="Motion stimulus 5">
-            <source src="assets/qualitative/psychophysics/jkp_rgb_20260830_173952_2b8090c0/input.mp4" type="video/mp4">
+        <figure class="stimulus-card" style="--video-ratio: 1.7777777778">
+          <video controls muted loop playsinline preload="none" poster="assets/intro/spookybench/62853851c599.png" aria-label="Motion stimulus 5">
+            <source src="assets/intro/spookybench/62853851c599.mp4" type="video/mp4">
           </video>
           <figcaption class="stimulus-state" aria-hidden="true">Paused</figcaption>
         </figure>
@@ -76,6 +76,7 @@
         <button type="button" id="motion-next" aria-controls="motion-strip" aria-label="Show next video">Next</button>
       </div>
       <p class="motion-caption">The signal is in the motion. Watch a form or action emerge as the image starts to move, then pause it again.</p>
+      <p class="motion-credit">SpookyBench stimuli from <a href="https://huggingface.co/datasets/timeblindness/spooky-bench">Time Blindness</a>.</p>
       <p class="visually-hidden" id="motion-status" role="status"></p>
     </section>
 

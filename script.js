@@ -114,25 +114,30 @@ stimulusVideos.forEach((video, index) => {
 });
 
 function stripGeometry() {
-  const gap = parseFloat(getComputedStyle(strip).columnGap);
-  const step = stimulusCards[0].getBoundingClientRect().width + gap;
-  const visible = Math.max(1, Math.round((strip.clientWidth + gap) / step));
-  return {step, visible, max: stimulusCards.length - visible};
+  const max = Math.max(0, strip.scrollWidth - strip.clientWidth);
+  const origin = stimulusCards[0].offsetLeft;
+  const positions = [...new Set(stimulusCards.map(card => Math.min(max, card.offsetLeft - origin)))];
+  return {positions, max, origin};
 }
 
 function updateMotionNavigation(position = null) {
-  const {step, visible, max} = stripGeometry();
-  const first = Math.min(max, Math.max(0, position ?? Math.round(strip.scrollLeft / step)));
-  motionPrevious.disabled = first === 0;
-  motionNext.disabled = first === max;
-  motionPosition.textContent = visible === 1 ? `${first + 1} of ${stimulusCards.length}` : `${first + 1}–${first + visible} of ${stimulusCards.length}`;
+  const {max, origin} = stripGeometry();
+  const left = Math.min(max, Math.max(0, position ?? strip.scrollLeft));
+  const visible = stimulusCards.map((card, index) => ({index, left: card.offsetLeft - origin, width: card.getBoundingClientRect().width}))
+    .filter(card => card.left + card.width > left + 2 && card.left < left + strip.clientWidth - 2);
+  const first = visible[0].index + 1, last = visible.at(-1).index + 1;
+  motionPrevious.disabled = left <= 1;
+  motionNext.disabled = left >= max - 1;
+  motionPosition.textContent = first === last ? `${first} of ${stimulusCards.length}` : `${first}–${last} of ${stimulusCards.length}`;
 }
 
 function moveStimuli(direction) {
   stopStimuli();
-  const {step, max} = stripGeometry();
-  requestedPosition = Math.min(max, Math.max(0, (requestedPosition ?? Math.round(strip.scrollLeft / step)) + direction));
-  strip.scrollTo({left: requestedPosition * step, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+  const {positions, max} = stripGeometry();
+  const current = requestedPosition ?? strip.scrollLeft;
+  requestedPosition = direction > 0 ? (positions.find(position => position > current + 2) ?? max)
+    : ([...positions].reverse().find(position => position < current - 2) ?? 0);
+  strip.scrollTo({left: requestedPosition, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
   updateMotionNavigation(requestedPosition);
 }
 
@@ -141,7 +146,15 @@ motionNext.addEventListener('click', () => moveStimuli(1));
 strip.addEventListener('scroll', () => {
   stopStimuli();
   clearTimeout(settleTimer);
-  settleTimer = setTimeout(() => { requestedPosition = null; updateMotionNavigation(); }, 150);
+  settleTimer = setTimeout(() => {
+    requestedPosition = null;
+    updateMotionNavigation();
+    // A focused or partially visible card can scroll into view as it is hovered.
+    if (matchMedia('(hover: hover)').matches) {
+      const hovered = stimulusVideos.find(video => video.matches(':hover'));
+      if (hovered) playStimulus(hovered);
+    }
+  }, 150);
 }, {passive: true});
 strip.addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
