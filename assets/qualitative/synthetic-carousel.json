@@ -1,0 +1,41 @@
+[
+  {
+    "id": "jkp_rgb_20260823_183101_3e7e802e",
+    "title": "Kicking without the ball or playing field",
+    "group": "Out-of-context actions",
+    "width": 640,
+    "height": 352,
+    "layout": "triptych",
+    "video": "assets/qualitative/applications/jkp_rgb_20260823_183101_3e7e802e/comparison.mp4",
+    "poster": "assets/qualitative/applications/jkp_rgb_20260823_183101_3e7e802e/comparison.jpg",
+    "manual_label": "Johansson keypoints",
+    "comments": "This action of kicking a ball is faithfully represented. This can be used to study out of context actions.",
+    "source": "/users/oxfd2046/projects/ltx2/gradio_demo/outputs/jkp_rgb_20260823_183101_3e7e802e_side_by_side.mp4"
+  },
+  {
+    "id": "jkp_rgb_20260818_031354_f7050d02",
+    "title": "Pull-up motion without the outdoor setting",
+    "group": "Out-of-context actions",
+    "width": 640,
+    "height": 512,
+    "layout": "triptych",
+    "video": "assets/qualitative/applications/jkp_rgb_20260818_031354_f7050d02/comparison.mp4",
+    "poster": "assets/qualitative/applications/jkp_rgb_20260818_031354_f7050d02/comparison.jpg",
+    "manual_label": "Johansson keypoints",
+    "comments": "Study out of context actions",
+    "source": "/users/oxfd2046/projects/ltx2/gradio_demo/outputs/jkp_rgb_20260818_031354_f7050d02_side_by_side.mp4"
+  },
+  {
+    "id": "jkp_rgb_20260818_032517_e52f0de7",
+    "title": "Pushing motion in a different scene",
+    "group": "Out-of-context actions",
+    "width": 320,
+    "height": 256,
+    "layout": "triptych",
+    "video": "assets/qualitative/applications/jkp_rgb_20260818_032517_e52f0de7/comparison.mp4",
+    "poster": "assets/qualitative/applications/jkp_rgb_20260818_032517_e52f0de7/comparison.jpg",
+    "manual_label": "Johansson keypoints",
+    "comments": "Again, can be used to study out of context actions.",
+    "source": "/users/oxfd2046/projects/ltx2/gradio_demo/outputs/jkp_rgb_20260818_032517_e52f0de7_side_by_side.mp4"
+  }
+]

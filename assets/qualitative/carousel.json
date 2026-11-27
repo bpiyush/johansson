@@ -1,0 +1,131 @@
+[
+  {
+    "id": "S001C001P003R001A006",
+    "title": "Picking up",
+    "group": "NTU525",
+    "width": 256,
+    "height": 416,
+    "video": "assets/qualitative/ntu525/S001C001P003R001A006/pair.mp4",
+    "poster": "assets/qualitative/ntu525/S001C001P003R001A006/pair.jpg",
+    "source": "/scratch/shared/beegfs/piyush/datasets/FinalJohanssonEval/generated/ltx2_v2v_ic_lora_ntu14k_debug-s3000-19b-distilled-stage1-ntu525-framesceil/NTU__val_525__S001C001P003R001A006.mp4",
+    "processing": "Input scaled proportionally to 240\u00d7416 and padded 8 pixels on each side to match the generated 256\u00d7416 panel. Both start at frame zero; extra generated tail frames trimmed to input duration."
+  },
+  {
+    "id": "S001C001P003R001A007",
+    "title": "Throwing",
+    "group": "NTU525",
+    "width": 256,
+    "height": 416,
+    "video": "assets/qualitative/ntu525/S001C001P003R001A007/pair.mp4",
+    "poster": "assets/qualitative/ntu525/S001C001P003R001A007/pair.jpg",
+    "source": "/scratch/shared/beegfs/piyush/datasets/FinalJohanssonEval/generated/ltx2_v2v_ic_lora_ntu14k_debug-s3000-19b-distilled-stage1-ntu525-framesceil/NTU__val_525__S001C001P003R001A007.mp4",
+    "processing": "Input scaled proportionally to 240\u00d7416 and padded 8 pixels on each side to match the generated 256\u00d7416 panel. Both start at frame zero; extra generated tail frames trimmed to input duration."
+  },
+  {
+    "id": "S001C001P003R002A024",
+    "title": "Kicking",
+    "group": "NTU525",
+    "width": 256,
+    "height": 416,
+    "video": "assets/qualitative/ntu525/S001C001P003R002A024/pair.mp4",
+    "poster": "assets/qualitative/ntu525/S001C001P003R002A024/pair.jpg",
+    "source": "/scratch/shared/beegfs/piyush/datasets/FinalJohanssonEval/generated/ltx2_v2v_ic_lora_ntu14k_debug-s3000-19b-distilled-stage1-ntu525-framesceil/NTU__val_525__S001C001P003R002A024.mp4",
+    "processing": "Input scaled proportionally to 240\u00d7416 and padded 8 pixels on each side to match the generated 256\u00d7416 panel. Both start at frame zero; extra generated tail frames trimmed to input duration."
+  },
+  {
+    "id": "jkp_rgb_20260823_183348_662d57c7",
+    "title": "Kicking a ball",
+    "group": "Novel action",
+    "width": 640,
+    "height": 352,
+    "video": "assets/qualitative/johansson-keypoints/jkp_rgb_20260823_183348_662d57c7/pair.mp4",
+    "poster": "assets/qualitative/johansson-keypoints/jkp_rgb_20260823_183348_662d57c7/pair.jpg",
+    "manual_label": "Johansson keypoints",
+    "comments": "The action of kicking a ball is faithfully represented",
+    "source": "/users/oxfd2046/projects/ltx2/gradio_demo/outputs/jkp_rgb_20260823_183348_662d57c7_side_by_side.mp4"
+  },
+  {
+    "id": "jkp_rgb_20260807_230326_0a3de383",
+    "title": "Novel motion",
+    "group": "Novel action",
+    "width": 640,
+    "height": 352,
+    "video": "assets/qualitative/johansson-keypoints/jkp_rgb_20260807_230326_0a3de383/pair.mp4",
+    "poster": "assets/qualitative/johansson-keypoints/jkp_rgb_20260807_230326_0a3de383/pair.jpg",
+    "manual_label": "Johansson keypoints",
+    "comments": "Successful demonstration on novel action",
+    "source": "/users/oxfd2046/projects/ltx2/gradio_demo/outputs/jkp_rgb_20260807_230326_0a3de383_side_by_side.mp4"
+  },
+  {
+    "id": "jkp_rgb_20260807_225352_05fe6b18",
+    "title": "Novel motion",
+    "group": "Novel action",
+    "width": 640,
+    "height": 352,
+    "video": "assets/qualitative/johansson-keypoints/jkp_rgb_20260807_225352_05fe6b18/pair.mp4",
+    "poster": "assets/qualitative/johansson-keypoints/jkp_rgb_20260807_225352_05fe6b18/pair.jpg",
+    "manual_label": "Johansson keypoints",
+    "comments": "Successful demonstration on novel action",
+    "source": "/users/oxfd2046/projects/ltx2/gradio_demo/outputs/jkp_rgb_20260807_225352_05fe6b18_side_by_side.mp4"
+  },
+  {
+    "id": "jkp_rgb_20260807_225055_8205f1ec",
+    "title": "Two people in motion",
+    "group": "Multiple people",
+    "width": 640,
+    "height": 352,
+    "video": "assets/qualitative/johansson-keypoints/jkp_rgb_20260807_225055_8205f1ec/pair.mp4",
+    "poster": "assets/qualitative/johansson-keypoints/jkp_rgb_20260807_225055_8205f1ec/pair.jpg",
+    "manual_label": "Johansson keypoints",
+    "comments": "Successful demonstration on novel action and multiple humans",
+    "source": "/users/oxfd2046/projects/ltx2/gradio_demo/outputs/jkp_rgb_20260807_225055_8205f1ec_side_by_side.mp4"
+  },
+  {
+    "id": "jkp_rgb_20260810_170558_169845bf",
+    "title": "A scene with many people",
+    "group": "Multiple people",
+    "width": 640,
+    "height": 352,
+    "video": "assets/qualitative/johansson-keypoints/jkp_rgb_20260810_170558_169845bf/pair.mp4",
+    "poster": "assets/qualitative/johansson-keypoints/jkp_rgb_20260810_170558_169845bf/pair.jpg",
+    "manual_label": "Johansson keypoints",
+    "comments": "Generalization: Successful demonstration on novel scene with many humans",
+    "source": "/users/oxfd2046/projects/ltx2/gradio_demo/outputs/jkp_rgb_20260810_170558_169845bf_side_by_side.mp4"
+  },
+  {
+    "id": "jkp_rgb_20260818_021719_9c50b6a6",
+    "title": "Two people walking",
+    "group": "Multiple people",
+    "width": 416,
+    "height": 256,
+    "video": "assets/qualitative/johansson-keypoints/jkp_rgb_20260818_021719_9c50b6a6/pair.mp4",
+    "poster": "assets/qualitative/johansson-keypoints/jkp_rgb_20260818_021719_9c50b6a6/pair.jpg",
+    "manual_label": "Johansson keypoints",
+    "comments": "Robustness test: success case of two humans walking",
+    "source": "/users/oxfd2046/projects/ltx2/gradio_demo/outputs/jkp_rgb_20260818_021719_9c50b6a6_side_by_side.mp4"
+  },
+  {
+    "id": "jkp_rgb_20260818_022709_8658c5f1",
+    "title": "Walking backward",
+    "group": "Robustness",
+    "width": 416,
+    "height": 256,
+    "video": "assets/qualitative/johansson-keypoints/jkp_rgb_20260818_022709_8658c5f1/pair.mp4",
+    "poster": "assets/qualitative/johansson-keypoints/jkp_rgb_20260818_022709_8658c5f1/pair.jpg",
+    "manual_label": "Johansson keypoints",
+    "comments": "Robustness test: human walking backward",
+    "source": "/users/oxfd2046/projects/ltx2/gradio_demo/outputs/jkp_rgb_20260818_022709_8658c5f1_side_by_side.mp4"
+  },
+  {
+    "id": "jkp_rgb_20260818_022900_ad882411",
+    "title": "Walking upside down",
+    "group": "Robustness",
+    "width": 416,
+    "height": 256,
+    "video": "assets/qualitative/johansson-keypoints/jkp_rgb_20260818_022900_ad882411/pair.mp4",
+    "poster": "assets/qualitative/johansson-keypoints/jkp_rgb_20260818_022900_ad882411/pair.jpg",
+    "manual_label": "Johansson keypoints",
+    "comments": "Robustness test: human walking upside down",
+    "source": "/users/oxfd2046/projects/ltx2/gradio_demo/outputs/jkp_rgb_20260818_022900_ad882411_side_by_side.mp4"
+  }
+]

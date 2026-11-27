@@ -9,14 +9,14 @@ Website: https://bpiyush.github.io/johansson/
 This is a static site with no dependencies or build step. Edit `index.html`, `style.css`, and `script.js` directly.
 
 ```sh
-python3 -m http.server 8000
+python3 scripts/serve.py
 ```
 
-Open http://localhost:8000. The native video controls work without JavaScript; JavaScript adds example selection and paired playback. Videos do not autoplay.
+Open http://localhost:8000. This preview server supports byte-range requests, so the overview can seek before the entire video has downloaded. The opening filmstrip autoplays; hover stops its travel without stopping its videos. The overview has icon controls, and qualitative viewers use synchronized wipe comparisons or source/keypoints/generated triptychs.
 
 ## Publish
 
-GitHub Pages publishes the root of the `main` branch. Commit and push to update the website. All asset paths are relative so the page works under `/johansson/`.
+GitHub Pages publishes the root of the `main` branch. Run `python3 scripts/version_assets.py` before committing to refresh content-hashed CSS/JS URLs, then commit and push to update the website. All asset paths are relative so the page works under `/johansson/`.
 
 ## Content and asset provenance
 
@@ -31,7 +31,7 @@ Only selected presentation assets are included. No remote cluster access is need
 
 ## Follow-up content
 
-Add the paper URL, public research code/data links, and the final citation when available. The draft intentionally has no invented publication venue, release links, citation, or quantitative performance table.
+Add the paper URL, public research code/data links, and the final citation when available. The page does not invent a publication venue or release links. The JohanssonBench chart is cropped from the supplied overview video.
 
 ### Benchmark assets on Athena
 
@@ -41,6 +41,10 @@ Verified on 27 November 2026. Root: `/scratch/shared/beegfs/piyush/datasets/Fina
 - Split manifest: `metadata/johansson_eval_ntu525.csv`, with `id` and `action` columns.
 - Selected NTU525 generation run: `generated/ltx2_v2v_ic_lora_ntu14k_debug-s3000-19b-distilled-stage1-ntu525-framesceil/`.
 - The selected run contains 525 MP4 files, all with identically named inputs in `videos_jkp/`. Example naming: `NTU__val_525__S001C001P003R001A006.mp4`.
-- User-specified checkpoint: LTX2-19B, NTU14K LoRA at step 3000; inference uses the distilled checkpoint, stage 1 only. These are available for a future benchmark gallery; the existing paired demo still uses the CMU examples documented above.
+- User-specified checkpoint: LTX2-19B, NTU14K LoRA at step 3000; inference uses the distilled checkpoint, stage 1 only. Three examples from this run now open the keypoint results carousel. Their original portrait proportions are retained inside a full-width landscape comparison frame.
 
-Other illusion results, including the flying bird, will be added later.
+The psychophysics section includes the annotated successful hidden-bird result and two SpookyBench examples.
+
+## Prepared qualitative assets
+
+Manually selected Civo examples are staged locally in [`assets/qualitative/`](assets/qualitative/CAROUSELS.md). The collection contains separate input/generated videos and standardized two-panel comparisons, grouped by manual category. Its manifest preserves labels, comments, source paths, crop geometry, and checksums. See `assets/qualitative/CAROUSELS.md` for the website selections, framing, provenance, and the approved hidden-bird resolution exception. Three prepared input videos and two original high-resolution SpookyBench inputs now appear in the introductory autoplaying filmstrip; [`assets/intro/selection.json`](assets/intro/selection.json) records that published subset. The five `*-carousel.json` / `carousel.json` manifests select 24 examples for the keypoint, psychophysics, novel-stimuli, transfer, and synthetic-data viewers. Only the referenced media are needed for publication; the remaining prepared assets stay local.

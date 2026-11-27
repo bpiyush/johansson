@@ -12,8 +12,8 @@
   <meta property="og:image" content="https://bpiyush.github.io/johansson/assets/01_01_PLD_gen.jpg">
   <link rel="canonical" href="https://bpiyush.github.io/johansson/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=86b57c313793">
+  <script src="script.js?v=5b3ed006e3a8" defer></script>
   <title>Recognition-by-Imagination: A Generative Approach to Form-from-Motion</title>
 </head>
 <body>
@@ -21,23 +21,28 @@
   <header class="paper-header">
     <h1>Recognition-by-Imagination:<span>A Generative Approach to Form-from-Motion</span></h1>
     <div class="authors" aria-label="Authors and affiliations">
-      <div><a href="mailto:piyush@robots.ox.ac.uk">Piyush Bagad</a><span>VGG, University of Oxford</span></div>
-      <div><a href="mailto:makarand.tapaswi@iiit.ac.in">Makarand Tapaswi</a><span>IIIT Hyderabad</span></div>
-      <div><span class="author-name">Andrew Zisserman</span><span>VGG, University of Oxford</span></div>
+      <div><a href="https://bpiyush.github.io/">Piyush Bagad</a><span>VGG, University of Oxford</span></div>
+      <div><a href="https://makarandtapaswi.github.io/">Makarand Tapaswi</a><span>IIIT Hyderabad</span></div>
+      <div><a href="https://www.robots.ox.ac.uk/~vgg/">Andrew Zisserman</a><span>VGG, University of Oxford</span></div>
     </div>
     <nav aria-label="On this page">
+      <a href="#motion">Form-from-motion</a>
       <a href="#overview">Overview</a>
-      <a href="#abstract">Abstract</a>
-      <a href="#method">Method</a>
-      <a href="#generalization">Generalization</a>
-      <a href="#benchmark">Benchmark</a>
+      <a href="#johanssonbench">JohanssonBench</a>
+      <a href="#qualitative-keypoints">Qualitative results</a>
+      <a href="#applications">Applications</a>
     </nav>
   </header>
 
   <main id="main">
     <section id="motion" class="motion-intro" aria-labelledby="motion-heading">
-      <h2 id="motion-heading">What do you see in this video?</h2>
-      <p class="motion-instructions">Watch the moving points and patterns. What forms emerge?</p>
+      <div class="prose">
+        <h2 id="motion-heading">Form-from-motion</h2>
+        <p class="motion-instructions">
+          Watch each video in this strip carefully. Can you recognize what is happening in the video?
+          Hover on the strip to pause the moving strip.
+        </p>
+      </div>
       <div class="motion-strip" id="motion-strip" role="region" aria-label="Form-from-motion examples">
         <div class="motion-track">
           <div class="motion-group">
@@ -46,14 +51,14 @@
                 <source src="assets/qualitative/johansson-keypoints/jkp_rgb_20260823_183348_662d57c7/input.mp4" type="video/mp4">
               </video>
             </figure>
-            <figure class="stimulus-card" style="--video-ratio: 1.6250000000">
-              <video controls autoplay muted loop playsinline preload="auto" poster="assets/qualitative/johansson-keypoints/jkp_rgb_20260818_021719_9c50b6a6/input.jpg" aria-label="Motion stimulus 2">
-                <source src="assets/qualitative/johansson-keypoints/jkp_rgb_20260818_021719_9c50b6a6/input.mp4" type="video/mp4">
+            <figure class="stimulus-card" style="--video-ratio: 1.7777777778">
+              <video controls autoplay muted loop playsinline preload="auto" poster="assets/intro/spookybench/62853851c599.png" aria-label="Motion stimulus 2">
+                <source src="assets/intro/spookybench/62853851c599.mp4" type="video/mp4">
               </video>
             </figure>
-            <figure class="stimulus-card" style="--video-ratio: 2.0000000000">
-              <video controls autoplay muted loop playsinline preload="auto" poster="assets/qualitative/psychophysics/jkp_rgb_20260830_172104_d01dee93/input.jpg" aria-label="Motion stimulus 3">
-                <source src="assets/qualitative/psychophysics/jkp_rgb_20260830_172104_d01dee93/input.mp4" type="video/mp4">
+            <figure class="stimulus-card" style="--video-ratio: 1.6250000000">
+              <video controls autoplay muted loop playsinline preload="auto" poster="assets/qualitative/johansson-keypoints/jkp_rgb_20260818_021719_9c50b6a6/input.jpg" aria-label="Motion stimulus 3">
+                <source src="assets/qualitative/johansson-keypoints/jkp_rgb_20260818_021719_9c50b6a6/input.mp4" type="video/mp4">
               </video>
             </figure>
             <figure class="stimulus-card" style="--video-ratio: 1.7777777778">
@@ -61,119 +66,199 @@
                 <source src="assets/intro/spookybench/08ab8fdbbe48.mp4" type="video/mp4">
               </video>
             </figure>
-            <figure class="stimulus-card" style="--video-ratio: 1.7777777778">
-              <video controls autoplay muted loop playsinline preload="auto" poster="assets/intro/spookybench/62853851c599.png" aria-label="Motion stimulus 5">
-                <source src="assets/intro/spookybench/62853851c599.mp4" type="video/mp4">
+            <figure class="stimulus-card" style="--video-ratio: 2.0000000000">
+              <video controls autoplay muted loop playsinline preload="auto" poster="assets/qualitative/psychophysics/jkp_rgb_20260830_172104_d01dee93/input.jpg" aria-label="Motion stimulus 5">
+                <source src="assets/qualitative/psychophysics/jkp_rgb_20260830_172104_d01dee93/input.mp4" type="video/mp4">
               </video>
             </figure>
           </div>
         </div>
       </div>
-      <div class="motion-controls" hidden>
-        <button type="button" id="motion-toggle" aria-controls="motion-strip">Pause motion</button>
-      </div>
-      <p class="motion-caption">The signal is in the motion. A single frame hides the form that movement reveals.</p>
-      <p class="motion-credit">SpookyBench stimuli from <a href="https://huggingface.co/datasets/timeblindness/spooky-bench">Time Blindness</a>.</p>
+      <p class="motion-credit" fontsize="9px">SpookyBench stimuli from <a href="https://huggingface.co/datasets/timeblindness/spooky-bench">Time Blindness</a>. Hidden bird illusion from <a href="https://michaelbach.de/ot/cog-hiddenBird/index.html">Michael Bach</a>.</p>
       <p class="visually-hidden" id="motion-status" role="status"></p>
+      <!-- Add some whitespace for the next section -->
+      <br>
+      <div class="prose">
+        <p class="motion-instructions">Our human vision is remarkably adept at quickly reconstructing meaning even from
+          minimalistic (motion) information alone. So, we ask: do modern video models that are trained
+          on millions of videos have the same ability? How do discriminative (e.g., MLLMs) vs.
+          generative (e.g., video generation models) approaches compare?
+          Does training on one task generalize to other psychophysical form-from-motion stimuli?
+          We study these questions
+          focusing on <a href="https://www.youtube.com/watch?v=rEVB6kW9p6k">Gunnar Johansson's famous point-light experiments</a> in 1973.
+        </p>
+      </div>
     </section>
 
     <section id="overview" class="overview" aria-labelledby="overview-heading">
       <div class="prose">
-        <h2 id="overview-heading">Paper overview</h2>
-        <p>The motivation, approach, and results in 3 minutes 25 seconds.</p>
+        <h2 id="overview-heading">Three-minute overview</h2>
       </div>
-      <figure>
-        <video id="overview-video" controls playsinline preload="none" poster="assets/rbi-teaser-poster.jpg" width="1920" height="1080" aria-label="Recognition-by-Imagination paper overview, 3 minutes 25 seconds" aria-describedby="overview-caption">
+      <figure class="prose overview-player" id="overview-player">
+        <video id="overview-video" controls playsinline preload="metadata" poster="assets/rbi-teaser-poster.jpg" width="1920" height="1080" aria-label="Recognition-by-Imagination paper overview, 3 minutes 25 seconds">
           <source src="assets/rbi-teaser.mp4" type="video/mp4">
           <a href="assets/rbi-teaser.mp4">Download the paper overview video.</a>
         </video>
-        <figcaption id="overview-caption">From Johansson’s moving points to recognition by imagination. Video includes music.</figcaption>
+        <div class="overview-controls" id="overview-controls" hidden>
+          <div class="overview-timeline">
+            <input id="overview-seek" type="range" min="0" max="0" step="0.01" value="0" aria-label="Seek through overview video" disabled>
+          </div>
+          <div class="overview-toolbar" role="group" aria-label="Overview video controls">
+            <button type="button" id="overview-play" aria-label="Play" title="Play">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play-icon" d="M8 5v14l11-7z" fill="currentColor"/><path class="pause-icon" d="M7 5h4v14H7zm6 0h4v14h-4z" fill="currentColor"/></svg>
+            </button>
+            <span id="overview-time">0:00 / 0:00</span>
+            <select id="overview-speed" aria-label="Playback speed" title="Playback speed">
+              <option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="0.75">0.75×</option>
+              <option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+            </select>
+            <button type="button" id="overview-mute" aria-label="Mute" title="Mute">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="sound-icon" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="muted-icon" d="m16 9 5 6m0-6-5 6"/></svg>
+            </button>
+            <input id="overview-volume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+            <button type="button" id="overview-fullscreen" aria-label="Fullscreen" title="Fullscreen">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+            </button>
+          </div>
+          <p class="visually-hidden" id="overview-status" role="status"></p>
+        </div>
       </figure>
+      <br>
+      <div class="prose">
+        <p class="motion-instructions">
+          We show that frontier MLLMs (at the time of writing) lag substantially behind human performance in Johansson's point-light experiments.
+          In contrast, we discover that a generative approach (e.g., a video-to-video model) is more suited to extract form from such minimalist motion stimuli.
+          We combine the strengths of both the approaches to propose
+          <strong>Recognition-by-Imagination (RBI)</strong>: (i) imagination: we fine-tune a video generation model to generate a realistic video solely from the keypoints, (ii) recognition: then, we employ a standard MLLM to classify the action. RBI significantly outperforms frontier MLLMs and shows superior generalization compared to supervised fine-tuning of open MLLMs.
+          The method is simple: we fine-tune <a href="https://github.com/Lightricks/LTX-2">LTX-2</a> to map sparse keypoints to a realistic RGB video.
+        </p>
+      </div>
     </section>
 
-    <section class="teaser" aria-labelledby="teaser-heading">
-      <h2 id="teaser-heading">Seeing form from motion.</h2>
-      <p class="lead">A handful of moving points is enough to suggest an action.<br class="desktop-break"> We ask a video model to imagine the person behind them.</p>
+    <section id="johanssonbench" class="prose" aria-labelledby="johanssonbench-heading">
+      <h2 id="johanssonbench-heading">JohanssonBench</h2>
+      <p class="motion-instructions">
+        We benchmark open and closed multimodal large language models (MLLMs) on recognizing actions from motion alone.
+        At the time of writing, frontier models were about half as accurate as human baseline.
+      </p>
       <figure>
-        <div class="video-pair">
-          <div>
-            <h3>Point-light input</h3>
-            <video id="input-video" controls muted loop playsinline preload="metadata" poster="assets/01_01_PLD_jkp.jpg" aria-label="Point-light input: CMU motion capture clip 01_01">
-              <source src="assets/01_01_PLD_jkp.mp4" type="video/mp4">
-              <a href="assets/01_01_PLD_jkp.mp4">Download the point-light video.</a>
-            </video>
-          </div>
-          <div>
-            <h3>Imagined video</h3>
-            <video id="generated-video" controls muted loop playsinline preload="metadata" poster="assets/01_01_PLD_gen.jpg" aria-label="Generated appearance from CMU motion capture clip 01_01">
-              <source src="assets/01_01_PLD_gen.mp4" type="video/mp4">
-              <a href="assets/01_01_PLD_gen.mp4">Download the generated video.</a>
-            </video>
-          </div>
-        </div>
-        <div class="demo-controls" id="demo-controls" hidden>
-          <div class="example-picker" role="group" aria-label="Choose a motion example">
-            <span>Example:</span>
-            <button type="button" data-clip="01_01" aria-pressed="true">Jumping</button>
-            <button type="button" data-clip="14_01" aria-pressed="false">Shadow boxing</button>
-          </div>
-          <button type="button" id="play-pair">Play both</button>
-        </div>
-        <p id="playback-status" class="visually-hidden" role="status"></p>
-        <figcaption>Motion supplies the structure; a video generation model supplies a plausible appearance. These CMU motion-capture examples show the input and generated output, not the original RGB scene.</figcaption>
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/johanssonbench/mllm-benchmark.png">
+          <img src="assets/johanssonbench/mllm-benchmark.gif" width="1260" height="700" loading="lazy" alt="JohanssonBench accuracy: RBI 80.4%, GPT 5.6 Sol 43.4%, Gemini 3.1 Pro 41.3%, Opus 5 40.8%, InternVL3-8B 16.2%, and Qwen3.5-9B 14.5%. Human baseline: 81%; RGB upper bound: 92%.">
+        </picture>
       </figure>
     </section>
 
-    <section id="abstract" class="prose">
-      <h2>Abstract</h2>
-      <p>In this work, our objective is to investigate the ability of modern video models to extract <em>form</em> solely from <em>motion</em> without any appearance information. This notion of form-from-motion is a core ingredient of human vision as established from various psychophysical tests. As a concrete instantiation of this problem, we study Johansson’s famous experiments in 1973 on recognizing actions (<em>form</em>) merely from a video showing a handful of moving keypoints (<em>motion</em>). While this collection of keypoints seems to be spread arbitrarily in a single frame, their movement over time enables action perception. We establish that modern <em>discriminative</em> MLLMs are not able to represent such signals. In contrast, we discover that a <em>generative</em> approach (e.g., a video-to-video model) is more suited to extract form from such minimalist motion stimuli. We combine the strengths of both the approaches to propose Recognition-by-Imagination (RBI): (i) <em>imagination</em>: we fine-tune a video generation model to generate a realistic video solely from the keypoints, (ii) <em>recognition</em>: then, we employ a standard MLLM to classify the action. RBI significantly outperforms frontier MLLMs and shows superior generalization compared to supervised fine-tuning of open MLLMs. Interestingly, while RBI is fine-tuned on keypoint videos, it exhibits some surprising emergent capabilities. It works off-the-shelf with novel stimuli such as silhouettes, shape outlines, and even event-based camera inputs. Finally, we also show that the same model, fine-tuned only on keypoint videos, qualitatively generalizes to other psychophysical form-from-motion stimuli.</p>
+    <section id="qualitative-keypoints" class="prose" aria-labelledby="qualitative-keypoints-heading">
+      <h2 id="qualitative-keypoints-heading">Qualitative Results: Johansson’s Keypoints</h2>
+      <p class="motion-instructions">Drag the divider to compare the input keypoints with the generated video. Browse NTU525 examples, followed by novel actions, multiple people, and robustness tests.</p>
+      <div class="comparison-browser" id="comparison-browser" data-manifest="assets/qualitative/carousel.json" role="region" aria-roledescription="carousel" aria-label="Johansson keypoint results">
+        <div class="comparison-stage" id="comparison-stage" style="--comparison-ratio: 0.6153846154; --split: 50%">
+          <canvas id="comparison-canvas" width="256" height="416" role="img" aria-label="Input keypoints on the left and generated video on the right" class="comparison-canvas"></canvas>
+          <div class="comparison-labels" aria-hidden="true"><span>Input JKP</span><span>Generated</span></div>
+          <div class="comparison-divider" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 7-5 5 5 5m6-10 5 5-5 5"/></svg></span></div>
+          <input id="comparison-wipe" class="comparison-wipe" type="range" min="0" max="100" value="50" aria-label="Comparison divider: input keypoints on the left, generated video on the right">
+          <button type="button" id="comparison-play" class="comparison-play" aria-label="Pause comparison" title="Pause comparison"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path class="comparison-play-icon" d="M8 5v14l11-7z"/><path class="comparison-pause-icon" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
+        </div>
+        <video id="comparison-source" muted loop playsinline preload="metadata" hidden class="comparison-source"></video>
+        <div class="comparison-navigation">
+          <button type="button" id="comparison-previous" aria-label="Previous result" class="comparison-previous"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 5-7 7 7 7"/></svg></button>
+          <div class="comparison-caption" aria-live="polite"><span id="comparison-position" class="comparison-position">1 / 11 · NTU525</span><p id="comparison-title" class="comparison-title">Picking up</p></div>
+          <button type="button" id="comparison-next" aria-label="Next result" class="comparison-next"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+        <p id="comparison-status" class="comparison-status note" role="status"></p>
+      </div>
+      <noscript><p>Enable JavaScript to use the comparison slider, or <a href="assets/qualitative/ntu525/S001C001P003R001A006/pair.mp4">watch the first side-by-side comparison</a>.</p></noscript>
     </section>
 
-    <section id="method">
-      <div class="prose">
-        <h2>Imagine first, then recognize</h2>
-        <p>Rather than asking a vision-language model to interpret moving dots directly, RBI first translates them into a realistic video. This gives the recognizer a visual representation it can understand.</p>
+    <section id="psychophysics" class="prose" aria-labelledby="psychophysics-heading">
+      <h2 id="psychophysics-heading">Generalization to Other Psychophysical Stimuli</h2>
+      <p class="motion-instructions">Can a model trained on moving human keypoints find form in other kinds of motion? In the hidden-bird illusion and SpookyBench, movement separates a foreground shape from visual clutter. These examples show RBI recovering that structure, although its generated appearance can still reflect a bias toward people.</p>
+      <div class="comparison-browser" id="psychophysics-comparison-browser" data-manifest="assets/qualitative/psychophysics-carousel.json" role="region" aria-roledescription="carousel" aria-label="Psychophysical stimulus results">
+        <div class="comparison-stage" id="psychophysics-comparison-stage" style="--comparison-ratio: 0.6153846154; --split: 50%">
+          <canvas id="psychophysics-comparison-canvas" width="256" height="416" role="img" aria-label="Input keypoints on the left and generated video on the right" class="comparison-canvas"></canvas>
+          <div class="comparison-labels" aria-hidden="true"><span>Input JKP</span><span>Generated</span></div>
+          <div class="comparison-divider" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 7-5 5 5 5m6-10 5 5-5 5"/></svg></span></div>
+          <input id="psychophysics-comparison-wipe" class="comparison-wipe" type="range" min="0" max="100" value="50" aria-label="Comparison divider: input keypoints on the left, generated video on the right">
+          <button type="button" id="psychophysics-comparison-play" class="comparison-play" aria-label="Pause comparison" title="Pause comparison"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path class="comparison-play-icon" d="M8 5v14l11-7z"/><path class="comparison-pause-icon" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
+        </div>
+        <video id="psychophysics-comparison-source" muted loop playsinline preload="metadata" hidden class="comparison-source"></video>
+        <div class="comparison-navigation">
+          <button type="button" id="psychophysics-comparison-previous" aria-label="Previous result" class="comparison-previous"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 5-7 7 7 7"/></svg></button>
+          <div class="comparison-caption" aria-live="polite"><span id="psychophysics-comparison-position" class="comparison-position">Loading examples…</span><p id="psychophysics-comparison-title" class="comparison-title"></p></div>
+          <button type="button" id="psychophysics-comparison-next" aria-label="Next result" class="comparison-next"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+        <p id="psychophysics-comparison-status" class="comparison-status note" role="status"></p>
       </div>
-      <ol class="method-steps">
-        <li><h3>Motion input</h3><p>A sequence of moving keypoints, with appearance and background removed.</p></li>
-        <li><h3>Imagination</h3><p>A fine-tuned video generator produces a plausible person and scene from the motion.</p></li>
-        <li><h3>Recognition</h3><p>A standard multimodal language model identifies the action in the generated video.</p></li>
-      </ol>
-      <p class="prose note">The generated appearance is imagined. The goal is to recover the action from motion, not the person’s original identity, clothing, or surroundings.</p>
+      <p class="motion-credit">Hidden bird illusion: <a href="https://michaelbach.de/ot/cog-hiddenBird/index.html">Michael Bach</a>. SpookyBench: <a href="https://huggingface.co/datasets/timeblindness/spooky-bench">Time Blindness</a>.</p>
     </section>
 
-    <section id="generalization">
-      <div class="prose">
-        <h2>Beyond moving points</h2>
-        <p>Although trained on keypoint videos, the same model can also work with silhouettes, outlines, and event-camera inputs without additional fine-tuning. Below is a qualitative example from Bullying10K: event-camera observations on top, and frames from the generated video below.</p>
+    <section id="novel-stimuli" class="prose" aria-labelledby="novel-stimuli-heading">
+      <h2 id="novel-stimuli-heading">Generalization to Completely Novel Stimuli</h2>
+      <p class="motion-instructions">The same approach also works beyond sparse, white point lights. Event-camera recordings and gesture skeletons have very different appearances, yet their motion can guide the generation of a recognizable person and action. Explore the selected examples below.</p>
+      <div class="comparison-browser" id="novel-comparison-browser" data-manifest="assets/qualitative/novel-stimuli-carousel.json" role="region" aria-roledescription="carousel" aria-label="Event-camera and gesture results">
+        <div class="comparison-stage" id="novel-comparison-stage" style="--comparison-ratio: 0.6153846154; --split: 50%">
+          <canvas id="novel-comparison-canvas" width="256" height="416" role="img" aria-label="Input keypoints on the left and generated video on the right" class="comparison-canvas"></canvas>
+          <div class="comparison-labels" aria-hidden="true"><span>Input JKP</span><span>Generated</span></div>
+          <div class="comparison-divider" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 7-5 5 5 5m6-10 5 5-5 5"/></svg></span></div>
+          <input id="novel-comparison-wipe" class="comparison-wipe" type="range" min="0" max="100" value="50" aria-label="Comparison divider: input keypoints on the left, generated video on the right">
+          <button type="button" id="novel-comparison-play" class="comparison-play" aria-label="Pause comparison" title="Pause comparison"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path class="comparison-play-icon" d="M8 5v14l11-7z"/><path class="comparison-pause-icon" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
+        </div>
+        <video id="novel-comparison-source" muted loop playsinline preload="metadata" hidden class="comparison-source"></video>
+        <div class="comparison-navigation">
+          <button type="button" id="novel-comparison-previous" aria-label="Previous result" class="comparison-previous"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 5-7 7 7 7"/></svg></button>
+          <div class="comparison-caption" aria-live="polite"><span id="novel-comparison-position" class="comparison-position">Loading examples…</span><p id="novel-comparison-title" class="comparison-title"></p></div>
+          <button type="button" id="novel-comparison-next" aria-label="Next result" class="comparison-next"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+        <p id="novel-comparison-status" class="comparison-status note" role="status"></p>
       </div>
-      <figure class="generalization-figure">
-        <img src="assets/event-camera-example.png" alt="Three moments from a kicking action. The top row shows sparse red and blue event-camera observations; the bottom row shows the corresponding imagined people and room." width="1709" height="850" loading="lazy">
-        <figcaption>Event-camera input (top) and generated video (bottom). A model adapted only to keypoint videos can interpret a different kind of motion signal.</figcaption>
-      </figure>
     </section>
 
-    <section id="benchmark" class="prose">
-      <h2>The Johansson benchmark</h2>
-      <p>We evaluate action recognition from point-light videos across new instances, held-out actions, and a different dataset.</p>
-      <div class="table-wrap">
-        <table>
-          <caption>Evaluation splits</caption>
-          <thead><tr><th scope="col">Split</th><th scope="col">Evaluation</th><th scope="col" class="number">Videos</th><th scope="col" class="number">Actions</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">NTU-CI</th><td>Cross-instance</td><td class="number">525</td><td class="number">21</td></tr>
-            <tr><th scope="row">NTU-CA</th><td>Cross-action</td><td class="number">250</td><td class="number">10</td></tr>
-            <tr><th scope="row">UTD</th><td>Cross-dataset</td><td class="number">861</td><td class="number">27</td></tr>
-          </tbody>
-        </table>
+    <section id="applications" class="prose" aria-labelledby="applications-heading">
+      <h2 id="applications-heading">Applications</h2>
+      <h3>Video-to-video transfer</h3>
+      <p class="motion-instructions">Extracting keypoints from a source video gives us a motion representation that can be rendered with a different person and background. Here, a woman’s walk is transferred to a new appearance and scene while retaining the motion.</p>
+      <div class="comparison-browser" id="transfer-comparison-browser" data-manifest="assets/qualitative/transfer-carousel.json" role="region" aria-roledescription="carousel" aria-label="Video-to-video transfer">
+        <div class="comparison-stage" id="transfer-comparison-stage" style="--comparison-ratio: 0.6153846154; --split: 50%">
+          <canvas id="transfer-comparison-canvas" width="256" height="416" role="img" aria-label="Input keypoints on the left and generated video on the right" class="comparison-canvas"></canvas>
+          <div class="comparison-labels" aria-hidden="true"><span>Input JKP</span><span>Generated</span></div>
+          <div class="comparison-divider" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 7-5 5 5 5m6-10 5 5-5 5"/></svg></span></div>
+          <input id="transfer-comparison-wipe" class="comparison-wipe" type="range" min="0" max="100" value="50" aria-label="Comparison divider: input keypoints on the left, generated video on the right">
+          <button type="button" id="transfer-comparison-play" class="comparison-play" aria-label="Pause comparison" title="Pause comparison"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path class="comparison-play-icon" d="M8 5v14l11-7z"/><path class="comparison-pause-icon" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
+        </div>
+        <video id="transfer-comparison-source" muted loop playsinline preload="metadata" hidden class="comparison-source"></video>
+        <div class="comparison-navigation">
+          <button type="button" id="transfer-comparison-previous" aria-label="Previous result" class="comparison-previous"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 5-7 7 7 7"/></svg></button>
+          <div class="comparison-caption" aria-live="polite"><span id="transfer-comparison-position" class="comparison-position">Loading examples…</span><p id="transfer-comparison-title" class="comparison-title"></p></div>
+          <button type="button" id="transfer-comparison-next" aria-label="Next result" class="comparison-next"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+        <p id="transfer-comparison-status" class="comparison-status note" role="status"></p>
       </div>
-      <p class="note">Inspired by Gunnar Johansson’s 1973 study, <cite>Visual perception of biological motion and a model for its analysis</cite>.</p>
+
+      <h3>Synthetic data for out-of-context action recognition</h3>
+      <p class="motion-instructions">Actions often come with familiar objects and backgrounds. Keypoints let us keep the movement while changing those visual cues—for example, carrying a golf swing into a different setting without the club or course. Such videos could support training and evaluation that rely less on appearance shortcuts, in the spirit of Mimetics.</p>
+      <p class="motion-instructions">The examples below transfer annotated actions into new contexts. They illustrate a way to build synthetic data; the benefit for downstream recognition remains to be evaluated.</p>
+      <div class="comparison-browser" id="synthetic-comparison-browser" data-manifest="assets/qualitative/synthetic-carousel.json" role="region" aria-roledescription="carousel" aria-label="Synthetic out-of-context actions">
+        <div class="comparison-stage" id="synthetic-comparison-stage" style="--comparison-ratio: 0.6153846154; --split: 50%">
+          <canvas id="synthetic-comparison-canvas" width="256" height="416" role="img" aria-label="Input keypoints on the left and generated video on the right" class="comparison-canvas"></canvas>
+          <div class="comparison-labels" aria-hidden="true"><span>Input JKP</span><span>Generated</span></div>
+          <div class="comparison-divider" aria-hidden="true"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 7-5 5 5 5m6-10 5 5-5 5"/></svg></span></div>
+          <input id="synthetic-comparison-wipe" class="comparison-wipe" type="range" min="0" max="100" value="50" aria-label="Comparison divider: input keypoints on the left, generated video on the right">
+          <button type="button" id="synthetic-comparison-play" class="comparison-play" aria-label="Pause comparison" title="Pause comparison"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path class="comparison-play-icon" d="M8 5v14l11-7z"/><path class="comparison-pause-icon" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
+        </div>
+        <video id="synthetic-comparison-source" muted loop playsinline preload="metadata" hidden class="comparison-source"></video>
+        <div class="comparison-navigation">
+          <button type="button" id="synthetic-comparison-previous" aria-label="Previous result" class="comparison-previous"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 5-7 7 7 7"/></svg></button>
+          <div class="comparison-caption" aria-live="polite"><span id="synthetic-comparison-position" class="comparison-position">Loading examples…</span><p id="synthetic-comparison-title" class="comparison-title"></p></div>
+          <button type="button" id="synthetic-comparison-next" aria-label="Next result" class="comparison-next"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+        <p id="synthetic-comparison-status" class="comparison-status note" role="status"></p>
+      </div>
     </section>
+
   </main>
   <footer>
-    <p>Recognition-by-Imagination</p>
-    <p>Initial project page · Paper and research code links to follow.</p>
-    <a href="https://github.com/bpiyush/johansson">Website source</a>
+    <p>Recognition-by-Imagination. <a href="https://github.com/bpiyush">@bpiyush</a> on GitHub.</p>
   </footer>
 </body>
 </html>

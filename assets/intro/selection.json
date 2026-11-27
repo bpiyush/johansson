@@ -11,6 +11,24 @@
     "sha256": "f6a1389612cd0888a505c4db2dc1319d48baf90db2a9d0bd3b2c0711d3371f9e"
   },
   {
+    "id": "62853851c599",
+    "description": "SpookyBench: butterfly",
+    "source": "https://huggingface.co/datasets/timeblindness/spooky-bench",
+    "archive": "https://huggingface.co/datasets/timeblindness/spooky-bench/resolve/main/spooky_bench.zip",
+    "archive_path": "spooky_bench/images/62853851c599.mp4",
+    "license": "MIT (dataset card)",
+    "video": "assets/intro/spookybench/62853851c599.mp4",
+    "poster": "assets/intro/spookybench/62853851c599.png",
+    "width": 960,
+    "height": 540,
+    "fps": "1880/33",
+    "duration": 4.95,
+    "frames": 282,
+    "sha256": "3638bd627dc9a80772026b3bf2e77ce14354d1f85a95204586dba7cc61d8a6ed",
+    "source_sha256": "bc5b9d5e0e411c1e315f7166c9b2ab54e6b654b30e4047379869c474e4540619",
+    "processing": "Lossless stream copy with fast-start; original resolution, frames and timing preserved."
+  },
+  {
     "id": "jkp_rgb_20260818_021719_9c50b6a6",
     "description": "Johansson keypoints: two people",
     "manual_label": "Johansson keypoints",
@@ -20,17 +38,6 @@
     "height": 256,
     "duration": 5.8,
     "sha256": "4405e83ff8a809b4d5b56d83ec94cf1300e32071315b4a71e373c209ba4e6c58"
-  },
-  {
-    "id": "jkp_rgb_20260830_172104_d01dee93",
-    "description": "Hidden bird illusion",
-    "manual_label": "Psychophysics test",
-    "video": "assets/qualitative/psychophysics/jkp_rgb_20260830_172104_d01dee93/input.mp4",
-    "poster": "assets/qualitative/psychophysics/jkp_rgb_20260830_172104_d01dee93/input.jpg",
-    "width": 768,
-    "height": 384,
-    "duration": 4.1,
-    "sha256": "fcded35aab70228f6e20d22d5a6c0b20d8517a7d5778c74a4b99b5d4ecb85984"
   },
   {
     "id": "08ab8fdbbe48",
@@ -51,21 +58,14 @@
     "processing": "Lossless stream copy with fast-start; original resolution, frames and timing preserved."
   },
   {
-    "id": "62853851c599",
-    "description": "SpookyBench: butterfly",
-    "source": "https://huggingface.co/datasets/timeblindness/spooky-bench",
-    "archive": "https://huggingface.co/datasets/timeblindness/spooky-bench/resolve/main/spooky_bench.zip",
-    "archive_path": "spooky_bench/images/62853851c599.mp4",
-    "license": "MIT (dataset card)",
-    "video": "assets/intro/spookybench/62853851c599.mp4",
-    "poster": "assets/intro/spookybench/62853851c599.png",
-    "width": 960,
-    "height": 540,
-    "fps": "1880/33",
-    "duration": 4.95,
-    "frames": 282,
-    "sha256": "3638bd627dc9a80772026b3bf2e77ce14354d1f85a95204586dba7cc61d8a6ed",
-    "source_sha256": "bc5b9d5e0e411c1e315f7166c9b2ab54e6b654b30e4047379869c474e4540619",
-    "processing": "Lossless stream copy with fast-start; original resolution, frames and timing preserved."
+    "id": "jkp_rgb_20260830_172104_d01dee93",
+    "description": "Hidden bird illusion",
+    "manual_label": "Psychophysics test",
+    "video": "assets/qualitative/psychophysics/jkp_rgb_20260830_172104_d01dee93/input.mp4",
+    "poster": "assets/qualitative/psychophysics/jkp_rgb_20260830_172104_d01dee93/input.jpg",
+    "width": 768,
+    "height": 384,
+    "duration": 4.1,
+    "sha256": "fcded35aab70228f6e20d22d5a6c0b20d8517a7d5778c74a4b99b5d4ecb85984"
   }
 ]

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "jkp_rgb_20260830_171649_14a391a7",
+    "title": "Hidden bird illusion",
+    "group": "Psychophysics",
+    "width": 384,
+    "height": 192,
+    "video": "assets/qualitative/psychophysics/jkp_rgb_20260830_171649_14a391a7/pair.mp4",
+    "poster": "assets/qualitative/psychophysics/jkp_rgb_20260830_171649_14a391a7/pair.jpg",
+    "leftLabel": "Motion input",
+    "manual_label": "Psychophysics test",
+    "comments": "This is a successful demo of the hidden bird illusion.",
+    "source": ".local/qualitative-sources/comparisons/jkp_rgb_20260830_171649_14a391a7_side_by_side.mp4",
+    "resolution_exception": "User explicitly approved the positive 384\u00d7192 hidden-bird example on 2026-11-27."
+  },
+  {
+    "id": "jkp_rgb_20260830_173952_2b8090c0",
+    "title": "Animal silhouette in noise",
+    "group": "SpookyBench",
+    "width": 480,
+    "height": 256,
+    "video": "assets/qualitative/psychophysics/jkp_rgb_20260830_173952_2b8090c0/pair.mp4",
+    "poster": "assets/qualitative/psychophysics/jkp_rgb_20260830_173952_2b8090c0/pair.jpg",
+    "leftLabel": "Motion input",
+    "manual_label": "Psychophysics test",
+    "comments": "This is where it is able to recognise the animal shape (reindeer I believe) from the noise - although it fills it with human like features",
+    "source": "/users/oxfd2046/projects/ltx2/gradio_demo/outputs/jkp_rgb_20260830_173952_2b8090c0_side_by_side.mp4"
+  },
+  {
+    "id": "jkp_rgb_20260830_174758_4da71622",
+    "title": "Shape in noise",
+    "group": "SpookyBench",
+    "width": 480,
+    "height": 256,
+    "video": "assets/qualitative/psychophysics/jkp_rgb_20260830_174758_4da71622/pair.mp4",
+    "poster": "assets/qualitative/psychophysics/jkp_rgb_20260830_174758_4da71622/pair.jpg",
+    "leftLabel": "Motion input",
+    "manual_label": "Psychophysics test",
+    "comments": "This is an example of shape from SpookyBench. It does get the shape right - although it tried to fill it with a human looking object.",
+    "source": "/users/oxfd2046/projects/ltx2/gradio_demo/outputs/jkp_rgb_20260830_174758_4da71622_side_by_side.mp4"
+  }
+]
