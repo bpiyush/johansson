@@ -1,11 +1,14 @@
-// Repeat the five inputs as a continuous, left-moving strip.
+// Still frames reveal their motion only when a visitor explores a card.
 const strip = document.querySelector('#motion-strip');
 const track = strip.querySelector('.motion-track');
 const originalGroup = track.querySelector('.motion-group');
 const motionStatus = document.querySelector('#motion-status');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let stripHovered = false;
+let stripFocused = false;
 let stripVisible = true;
+let activeStimulus = null;
+let stimulusRequest = 0;
 let groupWidth = 0;
 let offset = 0;
 let frame = null;
@@ -18,19 +21,8 @@ function animateStrip(time) {
   frame = requestAnimationFrame(animateStrip);
 }
 
-function playStimuli() {
-  track.querySelectorAll('video').forEach(video => {
-    video.play().catch(error => {
-      if (error.name === 'NotAllowedError') {
-        motionStatus.textContent = 'Your browser blocked autoplay. Tap the strip to start the videos.';
-      }
-    });
-  });
-}
-
 function updateMotion() {
-  // Hover stops only the film's travel; video playback is independent.
-  const running = !stripHovered && !reducedMotion.matches && stripVisible && !document.hidden;
+  const running = !stripHovered && !stripFocused && !activeStimulus && !reducedMotion.matches && stripVisible && !document.hidden;
   if (running && frame === null) frame = requestAnimationFrame(animateStrip);
   if (!running && frame !== null) {
     cancelAnimationFrame(frame);
@@ -39,51 +31,132 @@ function updateMotion() {
   }
 }
 
+function pauseStimulus() {
+  stimulusRequest += 1;
+  if (activeStimulus) {
+    activeStimulus.pause();
+    const card = activeStimulus.closest('.stimulus-card');
+    card.classList.remove('is-playing');
+    card.setAttribute('aria-pressed', 'false');
+    activeStimulus = null;
+  }
+  updateMotion();
+}
+
+function playStimulus(card) {
+  const video = card.querySelector('video');
+  if (activeStimulus === video) return;
+  pauseStimulus();
+  activeStimulus = video;
+  const request = ++stimulusRequest;
+  motionStatus.textContent = '';
+  card.classList.add('is-playing');
+  card.setAttribute('aria-pressed', 'true');
+  updateMotion();
+  video.play().then(() => {
+    // A pointer can leave before the browser finishes starting playback.
+    if (request !== stimulusRequest) return;
+    if (activeStimulus !== video || document.hidden || !stripVisible) video.pause();
+  }).catch(error => {
+    if (request !== stimulusRequest || activeStimulus !== video) return;
+    pauseStimulus();
+    if (error.name !== 'AbortError') motionStatus.textContent = 'Tap or click the example to play it.';
+  });
+}
+
+function prepareStimulus(card, duplicate = false) {
+  const video = card.querySelector('video');
+  video.autoplay = false;
+  video.controls = false;
+  video.pause();
+  card.classList.remove('is-playing');
+  card.tabIndex = duplicate ? -1 : 0;
+  card.setAttribute('role', 'button');
+  card.setAttribute('aria-pressed', 'false');
+  card.setAttribute('aria-label', `${video.getAttribute('aria-label')}. Hover to play; Enter, Space, or tap to toggle playback.`);
+  if (!card.querySelector('.stimulus-hint')) {
+    const hint = document.createElement('span');
+    hint.className = 'stimulus-hint';
+    hint.setAttribute('aria-hidden', 'true');
+    card.append(hint);
+  }
+  card.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') playStimulus(card);
+  });
+  card.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'mouse' && activeStimulus === video) pauseStimulus();
+  });
+  card.addEventListener('click', event => {
+    // Mouse hover already plays; touch toggles without relying on synthetic hover.
+    if (event.pointerType === 'mouse' && activeStimulus === video) return;
+    if (activeStimulus === video) pauseStimulus();
+    else playStimulus(card);
+  });
+  card.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' && event.code !== 'Space') return;
+    event.preventDefault();
+    if (activeStimulus === video) pauseStimulus();
+    else playStimulus(card);
+  });
+}
+
 function fillStrip() {
   groupWidth = originalGroup.getBoundingClientRect().width;
-  // Cover even very wide displays, plus one complete repeat for the wrap.
-  const copies = Math.max(2, Math.ceil(strip.clientWidth / groupWidth) + 1);
-  while (track.children.length > copies) track.lastElementChild.remove();
+  if (!groupWidth) return;
+  const copies = reducedMotion.matches ? 1 : Math.max(2, Math.ceil(strip.clientWidth / groupWidth) + 1);
+  while (track.children.length > copies) {
+    if (activeStimulus && track.lastElementChild.contains(activeStimulus)) pauseStimulus();
+    track.lastElementChild.remove();
+  }
   while (track.children.length < copies) {
     const copy = originalGroup.cloneNode(true);
     copy.setAttribute('aria-hidden', 'true');
-    copy.inert = true;
-    copy.querySelectorAll('video').forEach((video, index) => {
-      video.addEventListener('loadedmetadata', () => {
-        video.currentTime = originalGroup.querySelectorAll('video')[index].currentTime;
-      }, {once: true});
-    });
+    // Repeated cards remain pointer-interactive, but are excluded from keyboard/AT navigation.
+    copy.querySelectorAll('.stimulus-card').forEach(card => prepareStimulus(card, true));
     track.append(copy);
   }
-  playStimuli();
-  offset %= groupWidth;
+  strip.classList.toggle('is-looping', !reducedMotion.matches);
+  offset = reducedMotion.matches ? 0 : offset % groupWidth;
   track.style.transform = `translateX(${-offset}px)`;
   updateMotion();
 }
 
-originalGroup.querySelectorAll('video').forEach(video => { video.controls = false; });
-strip.classList.add('is-looping');
+originalGroup.querySelectorAll('.stimulus-card').forEach(card => prepareStimulus(card));
 strip.addEventListener('pointerenter', event => {
-  if (event.pointerType === 'touch') return;
+  if (event.pointerType !== 'mouse') return;
   stripHovered = true;
   updateMotion();
 });
-strip.addEventListener('pointerleave', () => {
+strip.addEventListener('pointerleave', event => {
+  if (event.pointerType !== 'mouse') return;
   stripHovered = false;
+  pauseStimulus();
+});
+strip.addEventListener('focusin', event => {
+  const card = event.target.closest('.stimulus-card');
+  stripFocused = Boolean(card && card.matches(':focus-visible'));
+  if (stripFocused && !reducedMotion.matches) {
+    offset = (offset + card.getBoundingClientRect().left - strip.getBoundingClientRect().left + groupWidth) % groupWidth;
+    track.style.transform = `translateX(${-offset}px)`;
+  }
   updateMotion();
 });
-// A gesture can recover playback if the browser initially blocked autoplay.
-strip.addEventListener('pointerdown', () => {
-  motionStatus.textContent = '';
-  playStimuli();
+strip.addEventListener('focusout', event => {
+  stripFocused = strip.contains(event.relatedTarget);
+  pauseStimulus();
 });
-reducedMotion.addEventListener('change', updateMotion);
+// Tapping outside a playing card restores the still-frame strip on touchscreens.
+document.addEventListener('pointerdown', event => {
+  if (activeStimulus && !activeStimulus.closest('.stimulus-card').contains(event.target)) pauseStimulus();
+});
+reducedMotion.addEventListener('change', fillStrip);
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) playStimuli();
+  if (document.hidden) pauseStimulus();
   updateMotion();
 });
 new IntersectionObserver(entries => {
   stripVisible = entries[0].isIntersecting;
+  if (!stripVisible) pauseStimulus();
   updateMotion();
 }).observe(strip);
 new ResizeObserver(fillStrip).observe(strip);

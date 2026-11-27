@@ -169,3 +169,11 @@ footer a { display: inline-block; margin-top: 6px; }
 .resource-links { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin: -9px 0 17px; }
 .resource-links a { display: inline-flex; align-items: center; min-height: 40px; }
 .resource-links img { display: block; height: 20px; width: auto; }
+
+/* The introductory stimuli invite a still-frame versus motion comparison. */
+.stimulus-card[role="button"] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.stimulus-card:focus-visible { outline: 2px solid var(--link); outline-offset: -8px; }
+.stimulus-hint { position: absolute; bottom: 30px; left: 16px; padding: 3px 8px; border-radius: 3px; background: rgba(0, 0, 0, .68); color: #fff; font-size: .875rem; line-height: 1.5; pointer-events: none; }
+.stimulus-hint::after { content: "Hover to play"; }
+.stimulus-card.is-playing .stimulus-hint { visibility: hidden; }
+@media (hover: none) { .stimulus-hint::after { content: "Tap to play"; } }
