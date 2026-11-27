@@ -165,3 +165,7 @@ footer a { display: inline-block; margin-top: 6px; }
 .citation-bibtex { max-width: 100%; padding: 18px 20px; background: #f5f6f7; border: 1px solid var(--line); border-radius: 4px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .875rem; line-height: 1.6; }
 .related-papers { padding-left: 1.3rem; }
 .related-papers li + li { margin-top: 16px; }
+
+.resource-links { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin: -9px 0 17px; }
+.resource-links a { display: inline-flex; align-items: center; min-height: 40px; }
+.resource-links img { display: block; height: 20px; width: auto; }
