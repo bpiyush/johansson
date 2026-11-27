@@ -12,7 +12,7 @@
   <meta property="og:image" content="https://bpiyush.github.io/johansson/assets/01_01_PLD_gen.jpg">
   <link rel="canonical" href="https://bpiyush.github.io/johansson/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=148f87924028">
+  <link rel="stylesheet" href="style.css?v=ff7aa24dd12d">
   <script src="script.js?v=b1f149c49ac0" defer></script>
   <title>Recognition-by-Imagination: A Generative Approach to Form-from-Motion</title>
 </head>
@@ -31,6 +31,7 @@
       <a href="#johanssonbench">JohanssonBench</a>
       <a href="#qualitative-keypoints">Qualitative results</a>
       <a href="#applications">Applications</a>
+      <a href="#citation">Citation</a>
     </nav>
   </header>
 
@@ -249,6 +250,27 @@
         </div>
         <p id="synthetic-comparison-status" class="comparison-status note" role="status"></p>
       </div>
+    </section>
+
+    <section id="citation" class="prose" aria-labelledby="citation-heading">
+      <h2 id="citation-heading">Citation</h2>
+      <p>If you find this work useful, please consider citing:</p>
+      <pre class="citation-bibtex"><code>@misc{BagadRBI2026,
+  author = {Piyush Bagad and Makarand Tapaswi and Andrew Zisserman},
+  title  = {Recognition-by-Imagination: A Generative Approach to Form-from-Motion},
+  year   = {2026},
+  url    = {https://bpiyush.github.io/johansson/}
+}</code></pre>
+      <p><a href="citation.bib" download>Download BibTeX</a></p>
+    </section>
+
+    <section id="related-work" class="prose" aria-labelledby="related-work-heading">
+      <h2 id="related-work-heading">📙 Related Work</h2>
+      <p>Please also consider checking out the following papers:</p>
+      <ul class="related-papers">
+        <li><strong>Kadambi et al. — <a href="https://arxiv.org/abs/2509.23517">Evaluating point-light biological motion in multimodal large language models</a></strong> (2025). Contemporary work introducing ActPLD and studying MLLMs’ action understanding from Johansson-style point-light displays, including single-person and social interactions.</li>
+        <li><strong>Upadhyay et al. — <a href="https://arxiv.org/abs/2505.24867">Time Blindness: Why Video-Language Models Can’t See What Humans Can?</a></strong> (CVPR 2026). Introduces SpookyBench to study recognition from purely temporal cues in noise-like videos. We use SpookyBench stimuli in our qualitative demonstrations. <a href="https://timeblindness.github.io/">Project page</a>.</li>
+      </ul>
     </section>
 
   </main>

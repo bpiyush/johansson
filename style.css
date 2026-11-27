@@ -160,3 +160,8 @@ footer a { display: inline-block; margin-top: 6px; }
 .comparison-play { right: 52px; }
 .comparison-stage:fullscreen { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: #000; }
 .comparison-stage:fullscreen .comparison-canvas { width: 100%; height: 100%; object-fit: contain; }
+
+/* Citation and related work */
+.citation-bibtex { max-width: 100%; padding: 18px 20px; background: #f5f6f7; border: 1px solid var(--line); border-radius: 4px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .875rem; line-height: 1.6; }
+.related-papers { padding-left: 1.3rem; }
+.related-papers li + li { margin-top: 16px; }
