@@ -343,8 +343,8 @@ function initializeComparison(browser) {
     comparisonFullscreen.setAttribute('aria-label', label);
     comparisonFullscreen.title = label;
   });
-  browser.querySelector('.comparison-previous').addEventListener('click', () => showComparison(comparisonIndex - 1));
-  browser.querySelector('.comparison-next').addEventListener('click', () => showComparison(comparisonIndex + 1));
+  browser.querySelector('.comparison-previous')?.addEventListener('click', () => showComparison(comparisonIndex - 1));
+  browser.querySelector('.comparison-next')?.addEventListener('click', () => showComparison(comparisonIndex + 1));
   ['loadeddata', 'seeked'].forEach(event => comparisonSource.addEventListener(event, drawComparison));
   ['play', 'pause'].forEach(event => comparisonSource.addEventListener(event, reflectComparisonPlayback));
   comparisonSource.addEventListener('error', () => { comparisonStatus.textContent = 'This video could not load. Try another result.'; });
@@ -356,7 +356,11 @@ function initializeComparison(browser) {
   fetch(browser.dataset.manifest).then(response => {
     if (!response.ok) throw new Error('Could not load examples');
     return response.json();
-  }).then(items => { comparisons = items; showComparison(0); }).catch(() => {
+  }).then(items => {
+    comparisons = browser.dataset.exampleId ? items.filter(item => item.id === browser.dataset.exampleId) : items;
+    if (!comparisons.length) throw new Error('Example not found');
+    showComparison(0);
+  }).catch(() => {
     comparisonStatus.textContent = 'The examples could not load. Please reload the page.';
   });
 }

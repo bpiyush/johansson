@@ -177,3 +177,20 @@ footer a { display: inline-block; margin-top: 6px; }
 .stimulus-hint::after { content: "Hover to play"; }
 .stimulus-card.is-playing .stimulus-hint { visibility: hidden; }
 @media (hover: none) { .stimulus-hint::after { content: "Tap to play"; } }
+
+/* Present every novel-stimulus result together, without carousel navigation. */
+.novel-results { position: relative; left: 50%; transform: translateX(-50%); width: min(1280px, calc(100vw - 48px)); }
+.results-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 20px; margin-top: 24px; }
+.results-grid .comparison-browser { min-width: 0; margin: 0; }
+.results-grid .comparison-stage { aspect-ratio: 2 / 1; }
+.results-grid .comparison-canvas { width: 100%; height: 100%; object-fit: contain; }
+.results-grid .comparison-navigation { margin-top: 9px; }
+.results-grid .comparison-caption { min-width: 0; }
+.results-grid .comparison-labels { inset: 7px 0 auto; }
+.results-grid .comparison-labels span { font-size: .875rem; padding: 2px 6px; }
+.results-grid .comparison-stage:fullscreen { aspect-ratio: auto; }
+@media (max-width: 950px) { .results-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .novel-results { width: calc(100vw - 32px); }
+  .results-grid { grid-template-columns: 1fr; gap: 24px; }
+}

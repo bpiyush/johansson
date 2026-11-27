@@ -12,8 +12,8 @@
   <meta property="og:image" content="https://bpiyush.github.io/johansson/assets/01_01_PLD_gen.jpg">
   <link rel="canonical" href="https://bpiyush.github.io/johansson/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=f34d85f11ee7">
-  <script src="script.js?v=5c238124b84a" defer></script>
+  <link rel="stylesheet" href="style.css?v=dd7eb362d64e">
+  <script src="script.js?v=eae09bb84e43" defer></script>
   <title>Recognition-by-Imagination: A Generative Approach to Form-from-Motion</title>
 </head>
 <body>
@@ -197,25 +197,93 @@
       <p class="motion-credit">Hidden bird illusion: <a href="https://michaelbach.de/ot/cog-hiddenBird/index.html">Michael Bach</a>. SpookyBench: <a href="https://huggingface.co/datasets/timeblindness/spooky-bench">Time Blindness</a>.</p>
     </section>
 
-    <section id="novel-stimuli" class="prose" aria-labelledby="novel-stimuli-heading">
-      <h2 id="novel-stimuli-heading">Generalization to Completely Novel Stimuli</h2>
-      <p class="motion-instructions">The same approach also works beyond sparse, white point lights. Event-camera recordings and gesture skeletons have very different appearances, yet their motion can guide the generation of a recognizable person and action. Explore the selected examples below.</p>
-      <div class="comparison-browser" id="novel-comparison-browser" data-manifest="assets/qualitative/novel-stimuli-carousel.json?v=ac58868e268a" role="region" aria-roledescription="carousel" aria-label="Event-camera and gesture results">
-        <div class="comparison-stage" id="novel-comparison-stage" style="--comparison-ratio: 0.6153846154">
-          <canvas id="novel-comparison-canvas" width="256" height="416" role="img" aria-label="Input keypoints on the left and generated video on the right" class="comparison-canvas"></canvas>
-          <div class="comparison-labels" aria-hidden="true"><span>Input JKP</span><span>Generated</span></div>
-          <button type="button" id="novel-comparison-play" class="comparison-play" aria-label="Pause comparison" title="Pause comparison"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path class="comparison-play-icon" d="M8 5v14l11-7z"/><path class="comparison-pause-icon" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
-          <button type="button" id="novel-comparison-fullscreen" class="comparison-fullscreen" aria-label="Fullscreen comparison" title="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
-        </div>
-        <video id="novel-comparison-source" muted loop playsinline preload="metadata" hidden class="comparison-source"></video>
-        <div class="comparison-navigation">
-          <button type="button" id="novel-comparison-previous" aria-label="Previous result" class="comparison-previous"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 5-7 7 7 7"/></svg></button>
-          <div class="comparison-caption" aria-live="polite"><span id="novel-comparison-position" class="comparison-position">Loading examples…</span><p id="novel-comparison-title" class="comparison-title"></p></div>
-          <button type="button" id="novel-comparison-next" aria-label="Next result" class="comparison-next"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 5 7 7-7 7"/></svg></button>
-        </div>
-        <p id="novel-comparison-status" class="comparison-status note" role="status"></p>
+    <section id="novel-stimuli" class="novel-results" aria-labelledby="novel-stimuli-heading">
+      <div class="prose">
+        <h2 id="novel-stimuli-heading">Generalization to Completely Novel Stimuli</h2>
+        <p class="motion-instructions">The same approach also works beyond sparse, white point lights. Event-camera recordings and gesture skeletons have very different appearances, yet their motion can guide the generation of a recognizable person and action. All six examples are shown below, with the input on the left and generated video on the right.</p>
+      </div>
+      <div class="results-grid">
+        <article class="comparison-browser" id="result-jkp_rgb_20260822_165933_b8c57b4a" data-example-id="jkp_rgb_20260822_165933_b8c57b4a" data-manifest="assets/qualitative/novel-stimuli-carousel.json?v=ac58868e268a" aria-label="Event camera: Interacting people">
+          <div class="comparison-stage" id="jkp_rgb_20260822_165933_b8c57b4a-stage">
+            <canvas id="jkp_rgb_20260822_165933_b8c57b4a-canvas" width="1408" height="512" role="img" aria-label="Input keypoints on the left and generated video on the right" class="comparison-canvas"></canvas>
+            <div class="comparison-labels" aria-hidden="true"><span>Events</span><span>Generated</span></div>
+            <button type="button" id="jkp_rgb_20260822_165933_b8c57b4a-play" class="comparison-play" aria-label="Pause comparison" title="Pause comparison"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path class="comparison-play-icon" d="M8 5v14l11-7z"/><path class="comparison-pause-icon" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
+            <button type="button" id="jkp_rgb_20260822_165933_b8c57b4a-fullscreen" class="comparison-fullscreen" aria-label="Fullscreen comparison" title="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+          </div>
+          <video id="jkp_rgb_20260822_165933_b8c57b4a-source" muted loop playsinline preload="metadata" hidden class="comparison-source"></video>
+          <div class="comparison-navigation">
+            <div class="comparison-caption" aria-live="polite"><span id="jkp_rgb_20260822_165933_b8c57b4a-position" class="comparison-position">Event camera</span><p id="jkp_rgb_20260822_165933_b8c57b4a-title" class="comparison-title">Interacting people</p></div>
+          </div>
+          <p id="jkp_rgb_20260822_165933_b8c57b4a-status" class="comparison-status note" role="status"></p>
+        </article>
+        <article class="comparison-browser" id="result-jkp_rgb_20260821_155948_62a15df9" data-example-id="jkp_rgb_20260821_155948_62a15df9" data-manifest="assets/qualitative/novel-stimuli-carousel.json?v=ac58868e268a" aria-label="Event camera: Hand motion">
+          <div class="comparison-stage" id="jkp_rgb_20260821_155948_62a15df9-stage">
+            <canvas id="jkp_rgb_20260821_155948_62a15df9-canvas" width="1024" height="512" role="img" aria-label="Input keypoints on the left and generated video on the right" class="comparison-canvas"></canvas>
+            <div class="comparison-labels" aria-hidden="true"><span>Events</span><span>Generated</span></div>
+            <button type="button" id="jkp_rgb_20260821_155948_62a15df9-play" class="comparison-play" aria-label="Pause comparison" title="Pause comparison"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path class="comparison-play-icon" d="M8 5v14l11-7z"/><path class="comparison-pause-icon" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
+            <button type="button" id="jkp_rgb_20260821_155948_62a15df9-fullscreen" class="comparison-fullscreen" aria-label="Fullscreen comparison" title="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+          </div>
+          <video id="jkp_rgb_20260821_155948_62a15df9-source" muted loop playsinline preload="metadata" hidden class="comparison-source"></video>
+          <div class="comparison-navigation">
+            <div class="comparison-caption" aria-live="polite"><span id="jkp_rgb_20260821_155948_62a15df9-position" class="comparison-position">Event camera</span><p id="jkp_rgb_20260821_155948_62a15df9-title" class="comparison-title">Hand motion</p></div>
+          </div>
+          <p id="jkp_rgb_20260821_155948_62a15df9-status" class="comparison-status note" role="status"></p>
+        </article>
+        <article class="comparison-browser" id="result-jkp_rgb_20260820_201121_b9b034ed" data-example-id="jkp_rgb_20260820_201121_b9b034ed" data-manifest="assets/qualitative/novel-stimuli-carousel.json?v=ac58868e268a" aria-label="Event camera: Two people in motion">
+          <div class="comparison-stage" id="jkp_rgb_20260820_201121_b9b034ed-stage">
+            <canvas id="jkp_rgb_20260820_201121_b9b034ed-canvas" width="1408" height="512" role="img" aria-label="Input keypoints on the left and generated video on the right" class="comparison-canvas"></canvas>
+            <div class="comparison-labels" aria-hidden="true"><span>Events</span><span>Generated</span></div>
+            <button type="button" id="jkp_rgb_20260820_201121_b9b034ed-play" class="comparison-play" aria-label="Pause comparison" title="Pause comparison"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path class="comparison-play-icon" d="M8 5v14l11-7z"/><path class="comparison-pause-icon" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
+            <button type="button" id="jkp_rgb_20260820_201121_b9b034ed-fullscreen" class="comparison-fullscreen" aria-label="Fullscreen comparison" title="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+          </div>
+          <video id="jkp_rgb_20260820_201121_b9b034ed-source" muted loop playsinline preload="metadata" hidden class="comparison-source"></video>
+          <div class="comparison-navigation">
+            <div class="comparison-caption" aria-live="polite"><span id="jkp_rgb_20260820_201121_b9b034ed-position" class="comparison-position">Event camera</span><p id="jkp_rgb_20260820_201121_b9b034ed-title" class="comparison-title">Two people in motion</p></div>
+          </div>
+          <p id="jkp_rgb_20260820_201121_b9b034ed-status" class="comparison-status note" role="status"></p>
+        </article>
+        <article class="comparison-browser" id="result-jkp_rgb_20260825_171847_4484631f" data-example-id="jkp_rgb_20260825_171847_4484631f" data-manifest="assets/qualitative/novel-stimuli-carousel.json?v=ac58868e268a" aria-label="Gestures: Hand gestures">
+          <div class="comparison-stage" id="jkp_rgb_20260825_171847_4484631f-stage">
+            <canvas id="jkp_rgb_20260825_171847_4484631f-canvas" width="1088" height="544" role="img" aria-label="Input keypoints on the left and generated video on the right" class="comparison-canvas"></canvas>
+            <div class="comparison-labels" aria-hidden="true"><span>Gesture input</span><span>Generated</span></div>
+            <button type="button" id="jkp_rgb_20260825_171847_4484631f-play" class="comparison-play" aria-label="Pause comparison" title="Pause comparison"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path class="comparison-play-icon" d="M8 5v14l11-7z"/><path class="comparison-pause-icon" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
+            <button type="button" id="jkp_rgb_20260825_171847_4484631f-fullscreen" class="comparison-fullscreen" aria-label="Fullscreen comparison" title="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+          </div>
+          <video id="jkp_rgb_20260825_171847_4484631f-source" muted loop playsinline preload="metadata" hidden class="comparison-source"></video>
+          <div class="comparison-navigation">
+            <div class="comparison-caption" aria-live="polite"><span id="jkp_rgb_20260825_171847_4484631f-position" class="comparison-position">Gestures</span><p id="jkp_rgb_20260825_171847_4484631f-title" class="comparison-title">Hand gestures</p></div>
+          </div>
+          <p id="jkp_rgb_20260825_171847_4484631f-status" class="comparison-status note" role="status"></p>
+        </article>
+        <article class="comparison-browser" id="result-jkp_rgb_20260825_155947_6f331959" data-example-id="jkp_rgb_20260825_155947_6f331959" data-manifest="assets/qualitative/novel-stimuli-carousel.json?v=ac58868e268a" aria-label="Gestures: Arm and hand motion">
+          <div class="comparison-stage" id="jkp_rgb_20260825_155947_6f331959-stage">
+            <canvas id="jkp_rgb_20260825_155947_6f331959-canvas" width="1280" height="640" role="img" aria-label="Input keypoints on the left and generated video on the right" class="comparison-canvas"></canvas>
+            <div class="comparison-labels" aria-hidden="true"><span>Gesture input</span><span>Generated</span></div>
+            <button type="button" id="jkp_rgb_20260825_155947_6f331959-play" class="comparison-play" aria-label="Pause comparison" title="Pause comparison"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path class="comparison-play-icon" d="M8 5v14l11-7z"/><path class="comparison-pause-icon" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
+            <button type="button" id="jkp_rgb_20260825_155947_6f331959-fullscreen" class="comparison-fullscreen" aria-label="Fullscreen comparison" title="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+          </div>
+          <video id="jkp_rgb_20260825_155947_6f331959-source" muted loop playsinline preload="metadata" hidden class="comparison-source"></video>
+          <div class="comparison-navigation">
+            <div class="comparison-caption" aria-live="polite"><span id="jkp_rgb_20260825_155947_6f331959-position" class="comparison-position">Gestures</span><p id="jkp_rgb_20260825_155947_6f331959-title" class="comparison-title">Arm and hand motion</p></div>
+          </div>
+          <p id="jkp_rgb_20260825_155947_6f331959-status" class="comparison-status note" role="status"></p>
+        </article>
+        <article class="comparison-browser" id="result-jkp_rgb_20260824_160201_1c595526" data-example-id="jkp_rgb_20260824_160201_1c595526" data-manifest="assets/qualitative/novel-stimuli-carousel.json?v=ac58868e268a" aria-label="Gestures: Gestures from moving points">
+          <div class="comparison-stage" id="jkp_rgb_20260824_160201_1c595526-stage">
+            <canvas id="jkp_rgb_20260824_160201_1c595526-canvas" width="1920" height="960" role="img" aria-label="Input keypoints on the left and generated video on the right" class="comparison-canvas"></canvas>
+            <div class="comparison-labels" aria-hidden="true"><span>Gesture input</span><span>Generated</span></div>
+            <button type="button" id="jkp_rgb_20260824_160201_1c595526-play" class="comparison-play" aria-label="Pause comparison" title="Pause comparison"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path class="comparison-play-icon" d="M8 5v14l11-7z"/><path class="comparison-pause-icon" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
+            <button type="button" id="jkp_rgb_20260824_160201_1c595526-fullscreen" class="comparison-fullscreen" aria-label="Fullscreen comparison" title="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+          </div>
+          <video id="jkp_rgb_20260824_160201_1c595526-source" muted loop playsinline preload="metadata" hidden class="comparison-source"></video>
+          <div class="comparison-navigation">
+            <div class="comparison-caption" aria-live="polite"><span id="jkp_rgb_20260824_160201_1c595526-position" class="comparison-position">Gestures</span><p id="jkp_rgb_20260824_160201_1c595526-title" class="comparison-title">Gestures from moving points</p></div>
+          </div>
+          <p id="jkp_rgb_20260824_160201_1c595526-status" class="comparison-status note" role="status"></p>
+        </article>
       </div>
     </section>
+
 
     <section id="applications" class="prose" aria-labelledby="applications-heading">
       <h2 id="applications-heading">Applications</h2>
