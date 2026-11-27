@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Recognition-by-Imagination: a generative approach to form-from-motion. Recovering actions from moving points by first imagining a realistic video.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="Recognition-by-Imagination: A Generative Approach to Form-from-Motion">
+  <meta property="og:description" content="Can video models recognize actions from motion alone? A generative approach to Johansson’s point-light experiments.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bpiyush.github.io/johansson/">
+  <meta property="og:image" content="https://bpiyush.github.io/johansson/assets/01_01_PLD_gen.jpg">
+  <link rel="canonical" href="https://bpiyush.github.io/johansson/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <title>Recognition-by-Imagination: A Generative Approach to Form-from-Motion</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="paper-header">
+    <h1>Recognition-by-Imagination:<span>A Generative Approach to Form-from-Motion</span></h1>
+    <div class="authors" aria-label="Authors and affiliations">
+      <div><a href="mailto:piyush@robots.ox.ac.uk">Piyush Bagad</a><span>VGG, University of Oxford</span></div>
+      <div><a href="mailto:makarand.tapaswi@iiit.ac.in">Makarand Tapaswi</a><span>IIIT Hyderabad</span></div>
+      <div><span class="author-name">Andrew Zisserman</span><span>VGG, University of Oxford</span></div>
+    </div>
+    <nav aria-label="On this page">
+      <a href="#abstract">Abstract</a>
+      <a href="#method">Method</a>
+      <a href="#generalization">Generalization</a>
+      <a href="#benchmark">Benchmark</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="teaser" aria-labelledby="teaser-heading">
+      <h2 id="teaser-heading">Seeing form from motion.</h2>
+      <p class="lead">A handful of moving points is enough to suggest an action.<br class="desktop-break"> We ask a video model to imagine the person behind them.</p>
+      <figure>
+        <div class="video-pair">
+          <div>
+            <h3>Point-light input</h3>
+            <video id="input-video" controls muted loop playsinline preload="metadata" poster="assets/01_01_PLD_jkp.jpg" aria-label="Point-light input: CMU motion capture clip 01_01">
+              <source src="assets/01_01_PLD_jkp.mp4" type="video/mp4">
+              <a href="assets/01_01_PLD_jkp.mp4">Download the point-light video.</a>
+            </video>
+          </div>
+          <div>
+            <h3>Imagined video</h3>
+            <video id="generated-video" controls muted loop playsinline preload="metadata" poster="assets/01_01_PLD_gen.jpg" aria-label="Generated appearance from CMU motion capture clip 01_01">
+              <source src="assets/01_01_PLD_gen.mp4" type="video/mp4">
+              <a href="assets/01_01_PLD_gen.mp4">Download the generated video.</a>
+            </video>
+          </div>
+        </div>
+        <div class="demo-controls" id="demo-controls" hidden>
+          <div class="example-picker" role="group" aria-label="Choose a motion example">
+            <span>Example:</span>
+            <button type="button" data-clip="01_01" aria-pressed="true">Jumping</button>
+            <button type="button" data-clip="14_01" aria-pressed="false">Shadow boxing</button>
+          </div>
+          <button type="button" id="play-pair">Play both</button>
+        </div>
+        <p id="playback-status" class="visually-hidden" role="status"></p>
+        <figcaption>Motion supplies the structure; a video generation model supplies a plausible appearance. These CMU motion-capture examples show the input and generated output, not the original RGB scene.</figcaption>
+      </figure>
+    </section>
+
+    <section id="abstract" class="prose">
+      <h2>Abstract</h2>
+      <p>In this work, our objective is to investigate the ability of modern video models to extract <em>form</em> solely from <em>motion</em> without any appearance information. This notion of form-from-motion is a core ingredient of human vision as established from various psychophysical tests. As a concrete instantiation of this problem, we study Johansson’s famous experiments in 1973 on recognizing actions (<em>form</em>) merely from a video showing a handful of moving keypoints (<em>motion</em>). While this collection of keypoints seems to be spread arbitrarily in a single frame, their movement over time enables action perception. We establish that modern <em>discriminative</em> MLLMs are not able to represent such signals. In contrast, we discover that a <em>generative</em> approach (e.g., a video-to-video model) is more suited to extract form from such minimalist motion stimuli. We combine the strengths of both the approaches to propose Recognition-by-Imagination (RBI): (i) <em>imagination</em>: we fine-tune a video generation model to generate a realistic video solely from the keypoints, (ii) <em>recognition</em>: then, we employ a standard MLLM to classify the action. RBI significantly outperforms frontier MLLMs and shows superior generalization compared to supervised fine-tuning of open MLLMs. Interestingly, while RBI is fine-tuned on keypoint videos, it exhibits some surprising emergent capabilities. It works off-the-shelf with novel stimuli such as silhouettes, shape outlines, and even event-based camera inputs. Finally, we also show that the same model, fine-tuned only on keypoint videos, qualitatively generalizes to other psychophysical form-from-motion stimuli.</p>
+    </section>
+
+    <section id="method">
+      <div class="prose">
+        <h2>Imagine first, then recognize</h2>
+        <p>Rather than asking a vision-language model to interpret moving dots directly, RBI first translates them into a realistic video. This gives the recognizer a visual representation it can understand.</p>
+      </div>
+      <ol class="method-steps">
+        <li><h3>Motion input</h3><p>A sequence of moving keypoints, with appearance and background removed.</p></li>
+        <li><h3>Imagination</h3><p>A fine-tuned video generator produces a plausible person and scene from the motion.</p></li>
+        <li><h3>Recognition</h3><p>A standard multimodal language model identifies the action in the generated video.</p></li>
+      </ol>
+      <p class="prose note">The generated appearance is imagined. The goal is to recover the action from motion, not the person’s original identity, clothing, or surroundings.</p>
+    </section>
+
+    <section id="generalization">
+      <div class="prose">
+        <h2>Beyond moving points</h2>
+        <p>Although trained on keypoint videos, the same model can also work with silhouettes, outlines, and event-camera inputs without additional fine-tuning. Below is a qualitative example from Bullying10K: event-camera observations on top, and frames from the generated video below.</p>
+      </div>
+      <figure class="generalization-figure">
+        <img src="assets/event-camera-example.png" alt="Three moments from a kicking action. The top row shows sparse red and blue event-camera observations; the bottom row shows the corresponding imagined people and room." width="1709" height="850" loading="lazy">
+        <figcaption>Event-camera input (top) and generated video (bottom). A model adapted only to keypoint videos can interpret a different kind of motion signal.</figcaption>
+      </figure>
+    </section>
+
+    <section id="benchmark" class="prose">
+      <h2>The Johansson benchmark</h2>
+      <p>We evaluate action recognition from point-light videos across new instances, held-out actions, and a different dataset.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Evaluation splits</caption>
+          <thead><tr><th scope="col">Split</th><th scope="col">Evaluation</th><th scope="col" class="number">Videos</th><th scope="col" class="number">Actions</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">NTU-CI</th><td>Cross-instance</td><td class="number">525</td><td class="number">21</td></tr>
+            <tr><th scope="row">NTU-CA</th><td>Cross-action</td><td class="number">250</td><td class="number">10</td></tr>
+            <tr><th scope="row">UTD</th><td>Cross-dataset</td><td class="number">861</td><td class="number">27</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Inspired by Gunnar Johansson’s 1973 study, <cite>Visual perception of biological motion and a model for its analysis</cite>.</p>
+    </section>
+  </main>
+  <footer>
+    <p>Recognition-by-Imagination</p>
+    <p>Initial project page · Paper and research code links to follow.</p>
+    <a href="https://github.com/bpiyush/johansson">Website source</a>
+  </footer>
+</body>
+</html>
