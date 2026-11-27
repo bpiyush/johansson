@@ -12,7 +12,7 @@ This is a static site with no dependencies or build step. Edit `index.html`, `st
 python3 scripts/serve.py
 ```
 
-Open http://localhost:8000. This preview server supports byte-range requests, so the overview can seek before the entire video has downloaded. The opening filmstrip autoplays; hover stops its travel without stopping its videos. The overview has icon controls, and qualitative viewers use synchronized wipe comparisons or source/keypoints/generated triptychs.
+Open http://localhost:8000. This preview server supports byte-range requests, so the overview can seek before the entire video has downloaded. The opening filmstrip autoplays; hover stops its travel without stopping its videos. The overview has icon controls, and qualitative viewers use synchronized side-by-side videos. The synthetic-data examples stack source, keypoints, and generated views vertically for larger panels.
 
 ## Publish
 

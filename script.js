@@ -174,7 +174,6 @@ function initializeComparison(browser) {
   const comparisonSource = browser.querySelector('.comparison-source');
   const comparisonCanvas = browser.querySelector('.comparison-canvas');
   const comparisonContext = comparisonCanvas.getContext('2d');
-  const comparisonWipe = browser.querySelector('.comparison-wipe');
   const comparisonPlay = browser.querySelector('.comparison-play');
   const comparisonStatus = browser.querySelector('.comparison-status');
   let comparisons = [];
@@ -191,24 +190,19 @@ function initializeComparison(browser) {
     const item = comparisons[comparisonIndex];
     if (!item) return;
     const width = comparisonCanvas.width, height = comparisonCanvas.height;
-    const panelWidth = item.width, panelHeight = item.height;
+    const panels = item.layout === 'triptych' ? 3 : 2;
     comparisonContext.fillStyle = '#111';
     comparisonContext.fillRect(0, 0, width, height);
-    if (item.layout === 'triptych') {
-      const totalWidth = panelWidth * 3;
-      comparisonContext.drawImage(source, 0, 0, totalWidth, panelHeight, (width - totalWidth) / 2, 0, totalWidth, height);
-      return;
+    if (browser.dataset.layout === 'stacked') {
+      for (let panel = 0; panel < panels; panel++) {
+        comparisonContext.drawImage(source, panel * item.width, 0, item.width, item.height,
+          0, panel * item.height, item.width, item.height);
+      }
+    } else {
+      const totalWidth = item.width * panels;
+      comparisonContext.drawImage(source, 0, 0, totalWidth, item.height,
+        (width - totalWidth) / 2, 0, totalWidth, height);
     }
-    const left = (width - panelWidth) / 2;
-    comparisonContext.drawImage(source, panelWidth, 0, panelWidth, panelHeight, left, 0, panelWidth, height);
-    comparisonContext.save();
-    comparisonContext.beginPath();
-    comparisonContext.rect(0, 0, width * Number(comparisonWipe.value) / 100, height);
-    comparisonContext.clip();
-    comparisonContext.fillStyle = '#000';
-    comparisonContext.fillRect(0, 0, width, height);
-    comparisonContext.drawImage(source, 0, 0, panelWidth, panelHeight, left, 0, panelWidth, height);
-    comparisonContext.restore();
   }
   function animateComparison() {
     drawComparison();
@@ -245,21 +239,18 @@ function initializeComparison(browser) {
     const request = ++comparisonRequest;
     comparisonPaused = false;
     comparisonSource.pause();
-    comparisonCanvas.width = Math.max(item.width * (item.layout === 'triptych' ? 3 : 1), Math.round(item.height * 16 / 9));
-    comparisonCanvas.height = item.height;
-    comparisonStage.style.setProperty('--comparison-ratio', comparisonCanvas.width / item.height);
-    comparisonStage.classList.toggle('is-triptych', item.layout === 'triptych');
+    const panels = item.layout === 'triptych' ? 3 : 2;
+    const stacked = browser.dataset.layout === 'stacked';
+    comparisonCanvas.width = stacked ? item.width : Math.max(item.width * panels, Math.round(item.height * 16 / 9));
+    comparisonCanvas.height = item.height * (stacked ? panels : 1);
+    comparisonStage.classList.toggle('is-stacked', stacked);
+    comparisonStage.style.setProperty('--panel-count', panels);
     const labels = browser.querySelector('.comparison-labels');
-    labels.classList.toggle('is-triptych', item.layout === 'triptych');
     labels.replaceChildren();
     const names = item.layout === 'triptych' ? ['Source', 'Keypoints', 'Generated'] : [item.leftLabel || 'Input JKP', 'Generated'];
     names.forEach(name => { const label = document.createElement('span'); label.textContent = name; labels.append(label); });
     browser.querySelector('.comparison-navigation').classList.toggle('is-single', comparisons.length === 1);
-    comparisonWipe.value = 50;
-    comparisonStage.style.setProperty('--split', '50%');
-    comparisonWipe.setAttribute('aria-label', `Comparison divider: ${item.leftLabel || 'input keypoints'} on the left, generated video on the right`);
-    comparisonWipe.setAttribute('aria-valuetext', '50% input, 50% generated video');
-    comparisonCanvas.setAttribute('aria-label', `${item.group}: ${item.title}. ${item.layout === 'triptych' ? 'Source video, keypoints, and generated video.' : `${item.leftLabel || 'Input keypoints'} on the left, generated video on the right.`}`);
+    comparisonCanvas.setAttribute('aria-label', `${item.group}: ${item.title}. ${item.layout === 'triptych' ? `Source video, keypoints, and generated video, ${stacked ? 'from top to bottom' : 'from left to right'}.` : `${item.leftLabel || 'Input keypoints'} on the left, generated video on the right.`}`);
     comparisonPoster = new Image();
     comparisonPoster.onload = () => { if (request === comparisonRequest) drawComparison(); };
     comparisonPoster.src = item.poster;
@@ -270,11 +261,6 @@ function initializeComparison(browser) {
     comparisonStatus.textContent = '';
     updateComparisonPlayback();
   }
-  comparisonWipe.addEventListener('input', () => {
-    comparisonStage.style.setProperty('--split', `${comparisonWipe.value}%`);
-    comparisonWipe.setAttribute('aria-valuetext', `${comparisonWipe.value}% input, ${100 - comparisonWipe.value}% generated video`);
-    drawComparison();
-  });
   comparisonPlay.addEventListener('click', () => {
     comparisonPaused = !comparisonPaused;
     comparisonStatus.textContent = '';
