@@ -12,8 +12,8 @@
   <meta property="og:image" content="https://bpiyush.github.io/johansson/assets/01_01_PLD_gen.jpg">
   <link rel="canonical" href="https://bpiyush.github.io/johansson/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=6ee47573bfcf">
-  <script src="script.js?v=eae09bb84e43" defer></script>
+  <link rel="stylesheet" href="style.css?v=df92884fd698">
+  <script src="script.js?v=c42e5c115d4e" defer></script>
   <title>Recognition-by-Imagination: A Generative Approach to Form-from-Motion</title>
 </head>
 <body>
@@ -80,6 +80,10 @@
           </div>
         </div>
       </div>
+      <div class="motion-navigation" id="motion-navigation" role="group" aria-label="Browse motion examples" hidden>
+        <button type="button" id="motion-previous" aria-controls="motion-strip"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 5-7 7 7 7"/></svg>Previous example</button>
+        <button type="button" id="motion-next" aria-controls="motion-strip">Next example<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
       <p class="motion-credit" fontsize="9px">SpookyBench stimuli from <a href="https://huggingface.co/datasets/timeblindness/spooky-bench">Time Blindness</a>. Hidden bird illusion from <a href="https://michaelbach.de/ot/cog-hiddenBird/index.html">Michael Bach</a>.</p>
       <p class="visually-hidden" id="motion-status" role="status"></p>
       <!-- Add some whitespace for the next section -->
@@ -101,9 +105,9 @@
         <h2 id="overview-heading">Three-minute overview</h2>
       </div>
       <figure class="prose overview-player" id="overview-player">
-        <video id="overview-video" controls playsinline preload="metadata" poster="assets/rbi-teaser-poster.jpg" width="1920" height="1080" aria-label="Recognition-by-Imagination paper overview, 3 minutes 25 seconds">
-          <source src="assets/rbi-teaser.mp4" type="video/mp4">
-          <a href="assets/rbi-teaser.mp4">Download the paper overview video.</a>
+        <video id="overview-video" controls playsinline preload="metadata" poster="assets/rbi-teaser-poster.jpg?v=1272ff5f4999" width="1920" height="1080" aria-label="Recognition-by-Imagination paper overview, 3 minutes 16 seconds">
+          <source src="assets/rbi-teaser.mp4?v=25b46e4a99c2" type="video/mp4">
+          <a href="assets/rbi-teaser.mp4?v=25b46e4a99c2">Download the paper overview video.</a>
         </video>
         <div class="overview-controls" id="overview-controls" hidden>
           <div class="overview-timeline">
@@ -288,7 +292,7 @@
       <p class="motion-instructions">Actions often come with familiar objects and backgrounds. Keypoints let us keep the movement while changing those visual cues—for example, carrying a golf swing into a different setting without the club or course. Such videos could support training and evaluation that rely less on appearance shortcuts, in the spirit of <a href="https://arxiv.org/abs/1912.07249">Mimetics</a>.</p>
       <p class="motion-instructions">The examples below transfer annotated actions into new contexts. They illustrate a way to build synthetic data; the benefit for downstream recognition remains to be evaluated.</p>
       <div class="results-grid" id="synthetic-results">
-        <article class="comparison-browser" id="result-jkp_rgb_20260823_183101_3e7e802e" data-example-id="jkp_rgb_20260823_183101_3e7e802e" data-manifest="assets/qualitative/synthetic-carousel.json?v=1ddfd7ec1231" aria-label="Kicking without the ball or playing field">
+        <article class="comparison-browser" id="result-jkp_rgb_20260823_183101_3e7e802e" data-example-id="jkp_rgb_20260823_183101_3e7e802e" data-manifest="assets/qualitative/synthetic-carousel.json?v=ebe70d70aa6c" aria-label="Kicking without the ball or playing field">
           <div class="comparison-stage" id="jkp_rgb_20260823_183101_3e7e802e-stage" style="--panel-count: 3">
             <canvas id="jkp_rgb_20260823_183101_3e7e802e-canvas" width="1152" height="280" role="img" aria-label="Source, keypoints, and generated video from left to right" class="comparison-canvas"></canvas>
             <div class="comparison-labels" aria-hidden="true"><span>Source</span><span>Keypoints</span><span>Generated</span></div>
@@ -301,20 +305,7 @@
           </div>
           <p id="jkp_rgb_20260823_183101_3e7e802e-status" class="comparison-status note" role="status"></p>
         </article>
-        <article class="comparison-browser" id="result-jkp_rgb_20260818_031354_f7050d02" data-example-id="jkp_rgb_20260818_031354_f7050d02" data-manifest="assets/qualitative/synthetic-carousel.json?v=1ddfd7ec1231" aria-label="Pull-up motion without the outdoor setting">
-          <div class="comparison-stage" id="jkp_rgb_20260818_031354_f7050d02-stage" style="--panel-count: 3">
-            <canvas id="jkp_rgb_20260818_031354_f7050d02-canvas" width="1920" height="512" role="img" aria-label="Source, keypoints, and generated video from left to right" class="comparison-canvas"></canvas>
-            <div class="comparison-labels" aria-hidden="true"><span>Source</span><span>Keypoints</span><span>Generated</span></div>
-            <button type="button" id="jkp_rgb_20260818_031354_f7050d02-play" class="comparison-play" aria-label="Pause comparison" title="Pause comparison"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path class="comparison-play-icon" d="M8 5v14l11-7z"/><path class="comparison-pause-icon" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
-            <button type="button" id="jkp_rgb_20260818_031354_f7050d02-fullscreen" class="comparison-fullscreen" aria-label="Fullscreen comparison" title="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
-          </div>
-          <video id="jkp_rgb_20260818_031354_f7050d02-source" muted loop playsinline preload="metadata" hidden class="comparison-source"></video>
-          <div class="comparison-navigation">
-            <div class="comparison-caption" aria-live="polite"><span id="jkp_rgb_20260818_031354_f7050d02-position" class="comparison-position">Out-of-context actions</span><p id="jkp_rgb_20260818_031354_f7050d02-title" class="comparison-title">Pull-up motion without the outdoor setting</p></div>
-          </div>
-          <p id="jkp_rgb_20260818_031354_f7050d02-status" class="comparison-status note" role="status"></p>
-        </article>
-        <article class="comparison-browser" id="result-jkp_rgb_20260818_032517_e52f0de7" data-example-id="jkp_rgb_20260818_032517_e52f0de7" data-manifest="assets/qualitative/synthetic-carousel.json?v=1ddfd7ec1231" aria-label="Pushing motion in a different scene">
+        <article class="comparison-browser" id="result-jkp_rgb_20260818_032517_e52f0de7" data-example-id="jkp_rgb_20260818_032517_e52f0de7" data-manifest="assets/qualitative/synthetic-carousel.json?v=ebe70d70aa6c" aria-label="Pushing motion in a different scene">
           <div class="comparison-stage" id="jkp_rgb_20260818_032517_e52f0de7-stage" style="--panel-count: 3">
             <canvas id="jkp_rgb_20260818_032517_e52f0de7-canvas" width="960" height="256" role="img" aria-label="Source, keypoints, and generated video from left to right" class="comparison-canvas"></canvas>
             <div class="comparison-labels" aria-hidden="true"><span>Source</span><span>Keypoints</span><span>Generated</span></div>

@@ -3,9 +3,12 @@ const strip = document.querySelector('#motion-strip');
 const track = strip.querySelector('.motion-track');
 const originalGroup = track.querySelector('.motion-group');
 const motionStatus = document.querySelector('#motion-status');
+const motionNavigation = document.querySelector('#motion-navigation');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let stripHovered = false;
 let stripFocused = false;
+let navigationHovered = false;
+let navigationFocused = false;
 let stripVisible = true;
 let activeStimulus = null;
 let stimulusRequest = 0;
@@ -22,7 +25,7 @@ function animateStrip(time) {
 }
 
 function updateMotion() {
-  const running = !stripHovered && !stripFocused && !activeStimulus && !reducedMotion.matches && stripVisible && !document.hidden;
+  const running = groupWidth > 0 && !stripHovered && !stripFocused && !navigationHovered && !navigationFocused && !activeStimulus && !reducedMotion.matches && stripVisible && !document.hidden;
   if (running && frame === null) frame = requestAnimationFrame(animateStrip);
   if (!running && frame !== null) {
     cancelAnimationFrame(frame);
@@ -116,10 +119,58 @@ function fillStrip() {
     track.append(copy);
   }
   strip.classList.toggle('is-looping', !reducedMotion.matches);
+  // Leave enough room to align the final card when using native scrolling.
+  const lastCardWidth = originalGroup.lastElementChild.getBoundingClientRect().width;
+  track.style.paddingRight = reducedMotion.matches ? `${Math.max(0, strip.clientWidth - lastCardWidth)}px` : '0px';
+  if (!reducedMotion.matches) strip.scrollLeft = 0;
   offset = reducedMotion.matches ? 0 : offset % groupWidth;
   track.style.transform = `translateX(${-offset}px)`;
   updateMotion();
 }
+
+function stepStimulus(direction) {
+  if (!groupWidth) return;
+  pauseStimulus();
+  const cards = [...originalGroup.querySelectorAll('.stimulus-card')];
+  const groupLeft = originalGroup.getBoundingClientRect().left;
+  const positions = cards.map(card => card.getBoundingClientRect().left - groupLeft);
+  const current = reducedMotion.matches ? strip.scrollLeft : offset;
+  let index;
+  if (direction > 0) {
+    index = positions.findIndex(position => position > current + 2);
+    if (index === -1) index = 0;
+  } else {
+    index = positions.findLastIndex(position => position < current - 2);
+    if (index === -1) index = cards.length - 1;
+  }
+  if (reducedMotion.matches) strip.scrollLeft = positions[index];
+  else {
+    offset = positions[index];
+    track.style.transform = `translateX(${-offset}px)`;
+  }
+  motionStatus.textContent = `Example ${index + 1} of ${cards.length}`;
+}
+
+document.querySelector('#motion-previous').addEventListener('click', () => stepStimulus(-1));
+document.querySelector('#motion-next').addEventListener('click', () => stepStimulus(1));
+motionNavigation.hidden = false;
+motionNavigation.addEventListener('pointerenter', event => {
+  if (event.pointerType !== 'mouse') return;
+  navigationHovered = true;
+  updateMotion();
+});
+motionNavigation.addEventListener('pointerleave', () => {
+  navigationHovered = false;
+  updateMotion();
+});
+motionNavigation.addEventListener('focusin', () => {
+  navigationFocused = true;
+  updateMotion();
+});
+motionNavigation.addEventListener('focusout', event => {
+  navigationFocused = motionNavigation.contains(event.relatedTarget);
+  updateMotion();
+});
 
 originalGroup.querySelectorAll('.stimulus-card').forEach(card => prepareStimulus(card));
 strip.addEventListener('pointerenter', event => {

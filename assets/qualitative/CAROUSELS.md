@@ -5,7 +5,7 @@ The public selections are recorded in `carousel.json`, `psychophysics-carousel.j
 - Keypoints: three NTU525 examples from the user-specified LTX2-19B checkpoint, followed by eight manually annotated landscape examples.
 - Psychophysics: one successful hidden-bird example and two SpookyBench examples marked as recovering the shape. The prose retains the caveat about human-like generated appearance. The user explicitly approved including the low-resolution 384×192 hidden-bird example on 27 November 2026.
 - Novel stimuli: three annotated positive event-camera examples and three positive gesture examples.
-- Applications: the requested woman-walking source → keypoints → generated example, plus three annotated out-of-context examples. These use all three original panels to show the original context and its transfer. Their watermarks are preserved.
+- Applications: the requested woman-walking source → keypoints → generated example, plus two annotated out-of-context examples (kicking and pushing). These use all three original panels to show the original context and its transfer. Their watermarks are preserved.
 
 ## Playback and framing
 

@@ -31,6 +31,9 @@ nav a { text-decoration: none; }
 .motion-track, .motion-group { display: flex; width: max-content; }
 .motion-track { will-change: transform; background: #707070; }
 .motion-group { flex: none; }
+.motion-navigation { display: flex; justify-content: center; gap: 12px; margin: 12px 0 8px; }
+.motion-navigation button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.motion-navigation svg { width: 18px; height: 18px; }
 .stimulus-card { position: relative; flex: none; width: calc(var(--stimulus-height) * var(--video-ratio) + 16px); padding: 22px 8px; }
 .stimulus-card::before, .stimulus-card::after { content: ""; position: absolute; left: 0; right: 0; height: 12px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Crect x='7' y='1' width='10' height='10' rx='1.5' fill='%23f7f7f7'/%3E%3C/svg%3E"); background-size: 24px 12px; background-repeat: round no-repeat; pointer-events: none; }
 .stimulus-card::before { top: 5px; }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run before publishing to refresh CSS/JS and gallery manifest URLs whenever their contents change."""
+"""Refresh CSS/JS, overview media, and gallery manifest URLs before publishing."""
 import hashlib
 from pathlib import Path
 import re
@@ -7,14 +7,15 @@ import re
 root = Path(__file__).resolve().parents[1]
 page = root / 'index.html'
 html = page.read_text()
-for asset in ('style.css', 'script.js'):
+for asset in ('style.css', 'script.js', 'assets/rbi-teaser.mp4', 'assets/rbi-teaser-poster.jpg'):
     version = hashlib.sha256((root / asset).read_bytes()).hexdigest()[:12]
     html, count = re.subn(
-        rf'((?:href|src)="){re.escape(asset)}(?:\?v=[^"\s]*)?(")',
+        rf'((?:href|src|poster)="){re.escape(asset)}(?:\?v=[^"\s]*)?(")',
         rf'\g<1>{asset}?v={version}\g<2>', html,
     )
-    if count != 1:
-        raise SystemExit(f'Expected exactly one reference to {asset}, found {count}')
+    expected = 2 if asset == 'assets/rbi-teaser.mp4' else 1
+    if count != expected:
+        raise SystemExit(f'Expected {expected} reference(s) to {asset}, found {count}')
 def version_manifest(match):
     asset = match.group(1)
     version = hashlib.sha256((root / asset).read_bytes()).hexdigest()[:12]
