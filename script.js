@@ -230,8 +230,8 @@ function initializeMotionViewer() {
   const autoToggle = document.querySelector('#motion-auto-toggle');
   const settingsPanel = document.querySelector('#viewer-settings-panel');
   const storageKey = 'johansson-motion-display';
-  const examples = [...originalGroup.querySelectorAll('video')].map(source => ({
-    name: source.getAttribute('aria-label'),
+  const examples = [...originalGroup.querySelectorAll('video')].map((source, index) => ({
+    name: String.fromCharCode(65 + index),
     src: source.querySelector('source').getAttribute('src'),
     poster: source.getAttribute('poster'),
   }));
@@ -297,11 +297,11 @@ function initializeMotionViewer() {
       tab.tabIndex = tabIndex === index ? 0 : -1;
     });
     panel.setAttribute('aria-labelledby', `motion-tab-${index}`);
-    video.setAttribute('aria-label', example.name);
+    video.setAttribute('aria-label', `Example ${example.name}`);
     video.poster = example.poster;
     video.src = example.src;
     video.load();
-    caption.textContent = `${index + 1} / ${examples.length} · ${example.name}`;
+    caption.textContent = `${index + 1} / ${examples.length} · Example ${example.name}`;
     status.textContent = '';
     syncPlayback();
   }

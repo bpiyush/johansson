@@ -1,6 +1,6 @@
 # Form-from-motion introduction
 
-The introduction uses three manually labeled **input** videos and two original high-resolution SpookyBench inputs, with no generated outputs. Five named tabs—Point-light kick, Butterfly, Two walkers, Heart, and Hidden bird—select the examples. `selection.json` records their source IDs, selection rationale, native dimensions, duration, and input-file checksums.
+The introduction uses three manually labeled **input** videos and two original high-resolution SpookyBench inputs, with no generated outputs. Five neutral tabs—A, B, C, D, and E—select the examples without revealing their subjects. Captions and accessibility labels use the same neutral identifiers. `selection.json` records their source IDs, selection rationale, native dimensions, duration, and input-file checksums.
 
 The examples are a single person kicking in a landscape frame, two people walking, the hidden-bird illusion, and two native 960×540 SpookyBench stimuli (a heart shape and a butterfly). The bird input is the 768×384 version retained by the preprocessing resolution threshold. Its generated result is irrelevant to this input-only interaction.
 
