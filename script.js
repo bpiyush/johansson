@@ -25,7 +25,7 @@ function animateStrip(time) {
 }
 
 function updateMotion() {
-  const running = groupWidth > 0 && !stripHovered && !stripFocused && !navigationHovered && !navigationFocused && !activeStimulus && !reducedMotion.matches && stripVisible && !document.hidden;
+  const running = !strip.hidden && groupWidth > 0 && !stripHovered && !stripFocused && !navigationHovered && !navigationFocused && !activeStimulus && !reducedMotion.matches && stripVisible && !document.hidden;
   if (running && frame === null) frame = requestAnimationFrame(animateStrip);
   if (!running && frame !== null) {
     cancelAnimationFrame(frame);
@@ -47,6 +47,7 @@ function pauseStimulus() {
 }
 
 function playStimulus(card) {
+  if (strip.hidden) return;
   const video = card.querySelector('video');
   if (activeStimulus === video) return;
   pauseStimulus();
@@ -212,6 +213,195 @@ new IntersectionObserver(entries => {
 }).observe(strip);
 new ResizeObserver(fillStrip).observe(strip);
 fillStrip();
+
+// The tabbed viewer and filmstrip share the same five input assets.
+function initializeMotionViewer() {
+  const viewer = document.querySelector('#motion-tabs-view');
+  const tablist = document.querySelector('#motion-tabs');
+  const panel = document.querySelector('#motion-tab-panel');
+  const video = document.querySelector('#motion-tab-video');
+  const caption = document.querySelector('#motion-tab-caption');
+  const status = document.querySelector('#motion-tab-status');
+  const instructions = document.querySelector('#motion-instructions');
+  const stripInstructions = instructions.textContent;
+  const layoutSelect = document.querySelector('#motion-layout');
+  const autoCheckbox = document.querySelector('#motion-auto-advance');
+  const intervalSelect = document.querySelector('#motion-interval');
+  const autoToggle = document.querySelector('#motion-auto-toggle');
+  const settingsPanel = document.querySelector('#viewer-settings-panel');
+  const storageKey = 'johansson-motion-display';
+  const examples = [...originalGroup.querySelectorAll('video')].map(source => ({
+    name: source.getAttribute('aria-label'),
+    src: source.querySelector('source').getAttribute('src'),
+    poster: source.getAttribute('poster'),
+  }));
+  let preferences = { layout: 'tabs', autoAdvance: !reducedMotion.matches, interval: 8 };
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (saved && ['tabs', 'filmstrip'].includes(saved.layout)) preferences.layout = saved.layout;
+    if (saved && typeof saved.autoAdvance === 'boolean') preferences.autoAdvance = saved.autoAdvance;
+    if (saved && [5, 8, 12].includes(saved.interval)) preferences.interval = saved.interval;
+  } catch { /* Storage may be unavailable; the viewer still works. */ }
+  let selected = 0;
+  let visible = false;
+  let loading = true;
+  let playbackWanted = !reducedMotion.matches;
+  let timer = null;
+  let request = 0;
+  const onScreen = () => preferences.layout === 'tabs' && visible && !document.hidden;
+
+  function savePreferences() {
+    try { localStorage.setItem(storageKey, JSON.stringify(preferences)); } catch { /* Optional persistence. */ }
+  }
+  function updateControls() {
+    layoutSelect.value = preferences.layout;
+    autoCheckbox.checked = preferences.autoAdvance;
+    intervalSelect.value = String(preferences.interval);
+    document.querySelector('#motion-tab-options').disabled = preferences.layout !== 'tabs';
+    intervalSelect.disabled = !preferences.autoAdvance;
+    autoToggle.textContent = preferences.autoAdvance ? 'Pause tab switching' : 'Start tab switching';
+    autoToggle.setAttribute('aria-pressed', String(preferences.autoAdvance));
+  }
+  function scheduleNext() {
+    if (preferences.autoAdvance && onScreen() && !video.paused && !loading) {
+      if (timer === null) timer = setTimeout(() => selectExample((selected + 1) % examples.length), preferences.interval * 1000);
+    } else {
+      clearTimeout(timer);
+      timer = null;
+    }
+  }
+  function syncPlayback() {
+    if (!onScreen() || !playbackWanted) {
+      video.pause();
+      scheduleNext();
+      return;
+    }
+    const currentRequest = request;
+    video.play().catch(error => {
+      if (currentRequest !== request || error.name === 'AbortError') return;
+      loading = false;
+      status.textContent = 'Press play to watch this example.';
+      scheduleNext();
+    });
+  }
+  function selectExample(index, manual = false) {
+    selected = index;
+    request += 1;
+    loading = true;
+    playbackWanted = manual || !reducedMotion.matches || preferences.autoAdvance;
+    clearTimeout(timer);
+    timer = null;
+    const example = examples[index];
+    [...tablist.children].forEach((tab, tabIndex) => {
+      tab.setAttribute('aria-selected', String(tabIndex === index));
+      tab.tabIndex = tabIndex === index ? 0 : -1;
+    });
+    panel.setAttribute('aria-labelledby', `motion-tab-${index}`);
+    video.setAttribute('aria-label', example.name);
+    video.poster = example.poster;
+    video.src = example.src;
+    video.load();
+    caption.textContent = `${index + 1} / ${examples.length} · ${example.name}`;
+    status.textContent = '';
+    syncPlayback();
+  }
+  examples.forEach((example, index) => {
+    const tab = document.createElement('button');
+    tab.type = 'button';
+    tab.id = `motion-tab-${index}`;
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', panel.id);
+    tab.textContent = example.name;
+    tab.addEventListener('click', () => selectExample(index, true));
+    tab.addEventListener('keydown', event => {
+      let target;
+      if (event.key === 'ArrowRight') target = (index + 1) % examples.length;
+      if (event.key === 'ArrowLeft') target = (index + examples.length - 1) % examples.length;
+      if (event.key === 'Home') target = 0;
+      if (event.key === 'End') target = examples.length - 1;
+      if (target === undefined) return;
+      event.preventDefault();
+      selectExample(target, true);
+      tablist.children[target].focus({ preventScroll: true });
+    });
+    tablist.append(tab);
+  });
+  video.addEventListener('playing', () => {
+    loading = false;
+    playbackWanted = true;
+    status.textContent = '';
+    if (!onScreen()) video.pause();
+    scheduleNext();
+  });
+  video.addEventListener('pause', () => {
+    if (video.paused && onScreen() && !loading) playbackWanted = false;
+    scheduleNext();
+  });
+  video.addEventListener('error', () => {
+    loading = false;
+    status.textContent = 'This example could not load. Select another tab or try again.';
+    clearTimeout(timer);
+    timer = null;
+  });
+  function applyLayout() {
+    const tabs = preferences.layout === 'tabs';
+    viewer.hidden = !tabs;
+    strip.hidden = tabs;
+    motionNavigation.hidden = tabs;
+    stripHovered = stripFocused = navigationHovered = navigationFocused = false;
+    pauseStimulus();
+    instructions.textContent = tabs
+      ? 'What does motion reveal? Choose an example to watch it come to life. The tabs can cycle automatically; use Display settings to change the pace or try the filmstrip.'
+      : stripInstructions;
+    if (!tabs) fillStrip();
+    updateMotion();
+    updateControls();
+    syncPlayback();
+  }
+  function setAutoAdvance(enabled) {
+    preferences.autoAdvance = enabled;
+    updateControls();
+    savePreferences();
+    if (enabled) {
+      playbackWanted = true;
+      syncPlayback();
+    }
+    scheduleNext();
+  }
+  layoutSelect.addEventListener('change', () => {
+    preferences.layout = layoutSelect.value;
+    savePreferences();
+    applyLayout();
+  });
+  autoCheckbox.addEventListener('change', () => setAutoAdvance(autoCheckbox.checked));
+  autoToggle.addEventListener('click', () => setAutoAdvance(!preferences.autoAdvance));
+  intervalSelect.addEventListener('change', () => {
+    preferences.interval = Number(intervalSelect.value);
+    savePreferences();
+    clearTimeout(timer);
+    timer = null;
+    scheduleNext();
+  });
+  settingsPanel.addEventListener('toggle', event => {
+    document.querySelector('#settings-trigger').setAttribute('aria-expanded', String(event.newState === 'open'));
+  });
+  new IntersectionObserver(entries => {
+    visible = entries[0].isIntersecting;
+    syncPlayback();
+  }, { threshold: 0 }).observe(viewer);
+  document.addEventListener('visibilitychange', syncPlayback);
+  reducedMotion.addEventListener('change', () => {
+    if (!reducedMotion.matches) return;
+    preferences.autoAdvance = false;
+    playbackWanted = false;
+    updateControls();
+    syncPlayback();
+  });
+  document.querySelector('#viewer-settings').hidden = false;
+  selectExample(0);
+  applyLayout();
+}
+initializeMotionViewer();
 
 // Compact overlay controls for the overview video.
 const overview = document.querySelector('#overview-video');

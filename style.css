@@ -41,6 +41,33 @@ nav a { text-decoration: none; }
 .stimulus-card video { width: 100%; height: var(--stimulus-height); aspect-ratio: auto; object-fit: contain; background: transparent; }
 .motion-caption { font-size: 1rem; max-width: 680px; margin: 0 auto; color: #4b4e52; }
 .motion-credit { font-size: .875rem; color: var(--muted); line-height: 1.4; margin: 4px auto 0; }
+.motion-tabs-view { margin-bottom: 16px; }
+.motion-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 22px; }
+.motion-tabs [role="tab"] { border-radius: 24px; border-color: #dfe5ea; background: #f4f6f8; padding: 8px 16px; min-height: 44px; }
+.motion-tabs [role="tab"]:hover { background: #e7f0f3; }
+.motion-tabs [role="tab"][aria-selected="true"] { color: #fff; background: #0e7791; border-color: #0e7791; }
+.motion-tab-panel { overflow: hidden; border-radius: 10px; background: #111; }
+.motion-tab-panel video { width: 100%; height: auto; aspect-ratio: 16 / 9; max-height: 440px; object-fit: contain; }
+.motion-tab-panel:focus-visible { outline: 2px solid var(--link); outline-offset: 5px; }
+.motion-tabs-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 12px 0 0; color: var(--muted); font-size: .875rem; }
+.motion-tabs-footer button { border-radius: 20px; font-size: .8125rem; }
+#motion-tab-status:empty { display: none; }
+#motion-tab-status { margin: 8px 0 0; }
+.viewer-settings { position: fixed; left: max(16px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 10; }
+.settings-trigger { display: flex; align-items: center; gap: 8px; min-height: 44px; border-radius: 24px; box-shadow: 0 2px 12px #0002; }
+.settings-trigger svg { width: 20px; height: 20px; }
+.settings-panel { inset: auto auto max(72px, calc(env(safe-area-inset-bottom) + 64px)) max(16px, env(safe-area-inset-left)); margin: 0; padding: 20px; width: min(320px, calc(100vw - 32px)); max-height: calc(100dvh - 100px); overflow-y: auto; color: var(--ink); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 32px #0002; font-size: .875rem; }
+.settings-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.settings-heading h2 { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.4; font-family: inherit; }
+.settings-heading button { border: 0; padding: 0; min-width: 36px; font-size: 1.4rem; }
+.settings-panel label { display: block; margin-bottom: 6px; }
+.settings-panel select { width: 100%; min-height: 42px; padding: 8px; border: 1px solid #c9cdd1; border-radius: 6px; color: var(--ink); background: #fff; font: inherit; }
+.settings-panel fieldset { margin: 16px 0 0; padding: 14px 0 0; border: 0; border-top: 1px solid var(--line); }
+.settings-panel legend { padding: 0 8px 0 0; color: var(--muted); }
+.settings-panel .settings-checkbox { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.settings-checkbox input { width: 16px; height: 16px; accent-color: #0e7791; }
+.settings-panel p { margin: 14px 0 0; font-size: .75rem; color: var(--muted); }
+.settings-panel :disabled { opacity: .55; }
 .overview video { aspect-ratio: 16 / 9; height: auto; }
 .teaser h2 { text-align: center; font-size: 1.7rem; margin: 0 0 8px; }
 .lead { text-align: center; color: #4b4e52; margin: 0 0 25px; line-height: 1.6; }
@@ -78,7 +105,7 @@ th:first-child, td:first-child { padding-left: 0; }
 thead th { border-top: 1px solid #90969c; border-bottom: 1px solid #90969c; font-weight: 600; }
 tbody th { font-weight: 500; }
 .number { text-align: right; font-variant-numeric: tabular-nums; }
-footer { border-top: 1px solid var(--line); padding: 23px 0 35px; font-size: .875rem; color: var(--muted); }
+footer { border-top: 1px solid var(--line); padding: 23px 0 84px; font-size: .875rem; color: var(--muted); }
 footer p { margin: 0 0 3px; }
 footer a { display: inline-block; margin-top: 6px; }
 .visually-hidden, .skip-link:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }

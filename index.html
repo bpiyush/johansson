@@ -12,8 +12,8 @@
   <meta property="og:image" content="https://bpiyush.github.io/johansson/assets/01_01_PLD_gen.jpg">
   <link rel="canonical" href="https://bpiyush.github.io/johansson/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=df92884fd698">
-  <script src="script.js?v=c42e5c115d4e" defer></script>
+  <link rel="stylesheet" href="style.css?v=319cdb4bea53">
+  <script src="script.js?v=c41349959b80" defer></script>
   <title>Recognition-by-Imagination: A Generative Approach to Form-from-Motion</title>
 </head>
 <body>
@@ -44,36 +44,47 @@
     <section id="motion" class="motion-intro" aria-labelledby="motion-heading">
       <div class="prose">
         <h2 id="motion-heading">Form-from-motion</h2>
-        <p class="motion-instructions">
+        <p class="motion-instructions" id="motion-instructions">
           What do you see in these still frames? Hover over an example to play it and see what the motion reveals.
           Move away to pause it again. On a touchscreen, tap to play or pause.
         </p>
+      </div>
+      <div class="motion-tabs-view prose" id="motion-tabs-view" hidden>
+        <div class="motion-tabs" id="motion-tabs" role="tablist" aria-label="Form-from-motion examples"></div>
+        <div class="motion-tab-panel" id="motion-tab-panel" role="tabpanel" tabindex="0">
+          <video id="motion-tab-video" controls muted loop playsinline preload="metadata"></video>
+        </div>
+        <div class="motion-tabs-footer">
+          <span id="motion-tab-caption"></span>
+          <button type="button" id="motion-auto-toggle" aria-pressed="true">Pause tab switching</button>
+        </div>
+        <p class="note" id="motion-tab-status" role="status"></p>
       </div>
       <div class="motion-strip" id="motion-strip" role="region" aria-label="Form-from-motion examples">
         <div class="motion-track">
           <div class="motion-group">
             <figure class="stimulus-card" style="--video-ratio: 1.8181818182">
-              <video controls muted loop playsinline preload="metadata" poster="assets/qualitative/johansson-keypoints/jkp_rgb_20260823_183348_662d57c7/input.jpg" aria-label="Motion stimulus 1">
+              <video controls muted loop playsinline preload="metadata" poster="assets/qualitative/johansson-keypoints/jkp_rgb_20260823_183348_662d57c7/input.jpg" aria-label="Point-light kick">
                 <source src="assets/qualitative/johansson-keypoints/jkp_rgb_20260823_183348_662d57c7/input.mp4" type="video/mp4">
               </video>
             </figure>
             <figure class="stimulus-card" style="--video-ratio: 1.7777777778">
-              <video controls muted loop playsinline preload="metadata" poster="assets/intro/spookybench/62853851c599.png" aria-label="Motion stimulus 2">
+              <video controls muted loop playsinline preload="metadata" poster="assets/intro/spookybench/62853851c599.png" aria-label="Butterfly">
                 <source src="assets/intro/spookybench/62853851c599.mp4" type="video/mp4">
               </video>
             </figure>
             <figure class="stimulus-card" style="--video-ratio: 1.6250000000">
-              <video controls muted loop playsinline preload="metadata" poster="assets/qualitative/johansson-keypoints/jkp_rgb_20260818_021719_9c50b6a6/input.jpg" aria-label="Motion stimulus 3">
+              <video controls muted loop playsinline preload="metadata" poster="assets/qualitative/johansson-keypoints/jkp_rgb_20260818_021719_9c50b6a6/input.jpg" aria-label="Two walkers">
                 <source src="assets/qualitative/johansson-keypoints/jkp_rgb_20260818_021719_9c50b6a6/input.mp4" type="video/mp4">
               </video>
             </figure>
             <figure class="stimulus-card" style="--video-ratio: 1.7777777778">
-              <video controls muted loop playsinline preload="metadata" poster="assets/intro/spookybench/08ab8fdbbe48.png" aria-label="Motion stimulus 4">
+              <video controls muted loop playsinline preload="metadata" poster="assets/intro/spookybench/08ab8fdbbe48.png" aria-label="Heart">
                 <source src="assets/intro/spookybench/08ab8fdbbe48.mp4" type="video/mp4">
               </video>
             </figure>
             <figure class="stimulus-card" style="--video-ratio: 2.0000000000">
-              <video controls muted loop playsinline preload="metadata" poster="assets/qualitative/psychophysics/jkp_rgb_20260830_172104_d01dee93/input.jpg" aria-label="Motion stimulus 5">
+              <video controls muted loop playsinline preload="metadata" poster="assets/qualitative/psychophysics/jkp_rgb_20260830_172104_d01dee93/input.jpg" aria-label="Hidden bird">
                 <source src="assets/qualitative/psychophysics/jkp_rgb_20260830_172104_d01dee93/input.mp4" type="video/mp4">
               </video>
             </figure>
@@ -346,5 +357,23 @@
   <footer>
     <p>Recognition-by-Imagination. <a href="https://github.com/bpiyush">@bpiyush</a> on GitHub.</p>
   </footer>
+  <div class="viewer-settings" id="viewer-settings" hidden>
+    <button type="button" class="settings-trigger" id="settings-trigger" popovertarget="viewer-settings-panel" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="white"/><circle cx="15" cy="17" r="3" fill="white"/></svg>
+      Display settings
+    </button>
+    <div class="settings-panel" id="viewer-settings-panel" popover aria-labelledby="settings-heading">
+      <div class="settings-heading"><h2 id="settings-heading">Example display</h2><button type="button" popovertarget="viewer-settings-panel" popovertargetaction="hide" aria-label="Close display settings">×</button></div>
+      <label for="motion-layout">Layout</label>
+      <select id="motion-layout"><option value="tabs">Tabs</option><option value="filmstrip">Filmstrip</option></select>
+      <fieldset id="motion-tab-options">
+        <legend>Tab playback</legend>
+        <label class="settings-checkbox"><input type="checkbox" id="motion-auto-advance" checked> Switch examples automatically</label>
+        <label for="motion-interval">Time per example</label>
+        <select id="motion-interval"><option value="5">5 seconds</option><option value="8" selected>8 seconds</option><option value="12">12 seconds</option></select>
+      </fieldset>
+      <p>Your choices are saved in this browser.</p>
+    </div>
+  </div>
 </body>
 </html>
